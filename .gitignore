@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+public/books/
+app/catalog.json
+next-env.d.ts
+*.tsbuildinfo
+.env*

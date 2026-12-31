@@ -1,30 +1,40 @@
 # Vigyan Darshan / विज्ञान दर्शन
 
-This update edits the existing buildless bilingual study site. It retains the custom Canvas engine, the 44 scene modules, all 12 Science chapters and the `vigyan-darshan-v3` localStorage key. No runtime dependencies, Three.js or CDN assets are used.
+## Run the Next.js app
 
-Existing site: https://ujjval-science-nine-lab.speedycarp20.chatgpt.site . The included `.openai/hosting.json` retains this project identity for future updates.
-
-## Run
-
-Serve `dist/` using a static HTTP server. For example, on your own computer:
+Open the repository root in VS Code and use Node.js 22 or 24 with npm.
 
 ```sh
-python3 -m http.server 8080 --directory dist
+npm ci
+npm run dev
 ```
 
-Open `http://localhost:8080`. ES modules and JSON need HTTP rather than `file://`. Service-worker offline use needs HTTPS or localhost; wait for the footer to confirm the offline book is ready before disconnecting.
+Open http://localhost:3000. Use the root folder containing `package.json` and `app/`. Live Server serves the original books only.
 
-## Build and check
+## Routes
 
-Node.js 20+ is sufficient; no installation is needed.
+- `/` has a five-question warm-up, subject shortcuts and a link to the first 3D scene.
+- `/learn` filters 224 lessons by class, subject and English or Hindi keywords. Select a lesson for notes, examples and interactive Science or Maths scenes.
+- `/practice` provides chapter MCQs with immediate feedback and a retry round for missed answers.
+- `/talent` offers randomized 10- or 20-question rounds for Classes 6–12. Scores appear at the end. The source questions retain their original language. The practice key is unofficial.
+- `/progress` keeps the last 100 completed rounds in this browser. Clearing site data removes these results.
+- `/books/index.html` keeps the original offline books, saved scores, early years activities, art tools, timelines, printable material and extended exercises. These resources use the original JS engines. The new Next.js routes require a connection.
+
+## Production and content
 
 ```sh
 npm run build
+npm start
 npm test
-grep -P '[०-९]' dist/data/chapters.json
 ```
 
-For the last command, exit code 1 with no output means no Devanagari numerals were found. Run `node scripts/build-offline.mjs` after any public-file change. It regenerates the class catalogue and service-worker cache version.
+For Vercel, select the repository root, Next.js preset, and default output directory. Remove any dashboard override pointing at `dist`.
+
+`npm run dev` and `npm run build` run `scripts/prepare-books.mjs` first. It generates the lesson index and copies the checked-in book assets from `dist/` to `public/books/`. Both generated paths are ignored by Git. After editing chapter source files, run `npm run content` and restart the dev server. Regenerate `dist/sw.js` with `node scripts/build-offline.mjs` after editing the original book assets directly.
+
+## Original book development notes
+
+The remaining documentation describes earlier book formats and the standalone engines in `dist/`.
 
 ## Class data
 
