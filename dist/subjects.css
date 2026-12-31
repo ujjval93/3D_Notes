@@ -2,3 +2,88 @@
 .hubIntro>p .hi,.hubNote>.hi,.hubFooter .hi,.hubHeader .courseBadge>.hi{display:block}.subjectCard .openSubject>span:first-child{display:grid;gap:2px}.subjectCard .openSubject .hi{display:block;font-size:.9em}.hubIntro>.eyebrow .hi{font-size:.85em;margin-top:3px}
 
 .earlyHubCard{position:relative;isolation:isolate;overflow:hidden;background:#e7f1ff!important;color:#17466e!important;border:2px solid #b5cce6!important;padding-right:100px}.earlyHubCard.ukg{background:#fff0d5!important;color:#783c16!important;border-color:#e8cd9d!important}.earlyHubCard h2{color:inherit}.earlyHubCard::before{content:'🧸';position:absolute;right:18px;top:15px;font-size:110px;opacity:.17;z-index:-1}.earlyHubCard.ukg::before{content:'📚'}.earlyHubCard a.primary{display:inline-flex;flex-direction:column;min-height:48px;justify-content:center;padding:12px 24px;border-radius:16px;background:#1c5486;color:white;font-weight:800;text-decoration:none}.earlyHubCard.ukg a.primary{background:#8c4318}.earlyHubCard a:hover{transform:translateY(-3px);box-shadow:0 6px 18px #23456a33}
+
+/* Subject library */
+html[data-theme=light]:has(.hubMain),html[data-theme=light]:has(#chapterApp){
+ --bg:#f5f7fc;--card:white;--ink:#152442;--muted:#50607a;--line:#dce3ef;--accent:#394fc3;--soft:#edf0ff;
+}
+html[data-theme=dark]:has(.hubMain),html[data-theme=dark]:has(#chapterApp){
+ --bg:#0c1426;--card:#16233c;--ink:#f1f5ff;--muted:#bccbe3;--line:#364664;--accent:#adc0ff;--soft:#25365a;
+}
+@media(prefers-color-scheme:light){html[data-theme=system]:has(.hubMain),html[data-theme=system]:has(#chapterApp){
+ --bg:#f5f7fc;--card:white;--ink:#152442;--muted:#50607a;--line:#dce3ef;--accent:#394fc3;--soft:#edf0ff;
+}
+}
+@media(prefers-color-scheme:dark){html[data-theme=system]:has(.hubMain),html[data-theme=system]:has(#chapterApp){
+ --bg:#0c1426;--card:#16233c;--ink:#f1f5ff;--muted:#bccbe3;--line:#364664;--accent:#adc0ff;--soft:#25365a;
+}
+}
+.hubMain{padding-top:28px}
+.hubIntro{
+ position:relative;isolation:isolate;overflow:hidden;border-radius:26px;max-width:none;
+ background:radial-gradient(ellipse at 76% 55%,#335493 0,transparent 44%),linear-gradient(117deg,#0e1d40,#192858 60%,#342e80);
+ color:white;padding:38px 42% 38px 4%;margin:0;min-height:280px;display:flex;flex-direction:column;justify-content:center;
+}
+.hubIntro:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(circle,#fff9 1px,transparent 1.4px) 0 0/83px 79px,radial-gradient(circle,#fff6 .8px,transparent 1px) 26px 14px/51px 49px;mask-image:linear-gradient(90deg,transparent 20%,black)}
+.planet{position:absolute;width:46%;height:100%;right:0;top:0;z-index:-1}
+.hubIntro p{margin:0;color:#d5e1ff;font-size:.94rem}
+.hubIntro .eyebrow{color:#83eedb;font-size:.72rem;font-weight:700}
+[data-language=bi] .hubIntro .eyebrow .hi{display:none}
+.hubIntro h1{color:white;font-size:clamp(30px,3.6vw,50px);letter-spacing:-.045em;margin:12px 0}
+.hubIntro .heading .hi{font-size:.63em;margin:0;color:#ccdaff}
+.libraryTitle{margin:28px 0 14px;font-size:1.4rem}
+[data-language=bi] .libraryTitle .hi{font-size:.75em;color:var(--muted);margin-left:6px}
+.subjectGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.subjectCard{grid-column:span 2;padding:23px;min-height:0;box-shadow:0 5px 14px #13234506;position:relative}
+.subjectCard:nth-child(n+4){grid-column:span 3}
+.subjectCard:hover{border-color:var(--accent);box-shadow:0 12px 30px #17275618}
+.subjectCard h2{font-size:1.32rem;line-height:1.35;margin:0 0 12px}
+.subjectCard h2 .hi{margin:0;color:var(--muted)}
+.subjectIcon{width:58px;height:58px;border-radius:17px;margin-bottom:17px;--accent:#007d78;background:#d5f8f1}
+.subjectIcon svg{width:38px;height:38px}
+[data-subject=math] .subjectIcon{--accent:#6251c9;background:#ece9ff}
+[data-subject=social] .subjectIcon{--accent:#be570f;background:#fff0d9}
+[data-subject=english] .subjectIcon{--accent:#2367bf;background:#deedff}
+[data-subject=art] .subjectIcon{--accent:#ac326a;background:#ffe5f1}
+.subjectCard .description,.subjectCard .subjectCount{font-size:.86rem;margin:0 0 14px}
+.subjectCard .openSubject{font-size:.86rem}
+.subjectCard .openSubject>span:last-child{position:absolute;right:24px;top:24px;font-size:1.25rem}
+.earlyGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.earlyGrid article{margin:0;padding:22px}
+@media(max-width:900px){.subjectCard{grid-column:span 3}}
+@media(max-width:700px){
+ .hubMain{padding-top:16px}.hubIntro{padding:22px}.hubIntro h1{margin:8px 0}
+ .planet{position:relative;width:100%;height:144px;order:-1;margin-bottom:10px}
+ .subjectGrid,.earlyGrid{display:flex;flex-direction:column}
+}
+
+/* Science study space */
+#chapterApp{--panel:#142747}
+#chapterApp .lab .liveText{background:#203a60;border-color:#7fe5dd}
+#chapterApp .lab canvas{background:#09162c;border:1px solid #39516d}
+.revision{border-inline-start:5px solid var(--accent);background:var(--soft)}
+.revision details{padding:14px 18px;background:var(--card);border-radius:12px;margin-bottom:18px}
+.revision summary{cursor:pointer;color:var(--accent);font-weight:650}
+#quizForm [hidden]{display:none!important}
+.quizHeader,.quizSteps,.quizActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quizHeader{justify-content:space-between;font-weight:650}
+.quizHeader .score{margin:0}
+.quizHeader .score:empty,#quizAlert:empty{display:none}
+#quizProgress{width:100%;accent-color:var(--accent);height:14px;margin:12px 0 16px}
+.quizSteps button{min-width:44px;padding:6px;font-weight:600}
+.quizSteps .answered,.quizItem .option:has(:checked:enabled){background:var(--soft);border-color:var(--accent)}
+.quizSteps [aria-current=step]{background:var(--accent);color:var(--bg)}
+.quizSteps .wrong,#quizAlert{background:var(--dangerBg);color:var(--danger);border-color:var(--danger)}
+.quizSteps .right{color:var(--success);border-color:var(--success)}
+.quizItem legend{font-weight:700;font-size:1.06rem;margin-bottom:12px}
+.quizItem .option{border-color:var(--line);padding:6px 14px;border-radius:12px}
+.quizItem .option:has(:enabled):hover{border-color:var(--accent)}
+.quizActions{justify-content:space-between}
+@media(max-width:700px){
+ .hubHeader .topActions{width:auto;margin:0 0 0 auto}
+ .hubHeader .topActions>*{padding:6px;font-size:.85rem}
+ .hubHeader .brandIcon{display:none}
+ .hubHeader .brand .en{font-size:.94rem}
+ .hubHeader .brand .hi{font-size:.8rem}
+ .hubIntro h1{font-size:clamp(24px,6.6vw,32px)}
+}

@@ -1,3 +1,4 @@
+import {revision} from './revision.mjs';
 import fs from 'node:fs';import {specs} from './scene-specs.mjs';
 const b=(en,hi)=>({en,hi});const chapters=[...JSON.parse(fs.readFileSync('content-part1.json')),...JSON.parse(fs.readFileSync('content-part2.json'))];const copy=JSON.parse(fs.readFileSync('scene-copy.json'));
 const titles=['Matter in Our Surroundings','Is Matter Around Us Pure?','Atoms and Molecules','Structure of the Atom','The Fundamental Unit of Life','Tissues','Motion','Force and Laws of Motion','Gravitation','Work and Energy','Sound','Improvement in Food Resources'];
@@ -37,6 +38,7 @@ const graphDefs={
 for(const ch of chapters)for(const scene of ch.scenes){const g=graphDefs[scene.id];if(g)scene.graph={readout:g[0],yMax:g[1],yMin:g[2],title:g[3],yLabel:g[4],xLabel:b('Time (s)','समय (s)')};}
 fs.mkdirSync('dist/data',{recursive:true});
 const clean=ascii(chapters);
+for(const chapter of clean) chapter.revision=revision[chapter.id];
 // Retire teacher-planning/homework content and standalone key-term boxes from public data.
 for(const ch of clean){for(const key of ['plan','homework','homeActivity','activity','periods'])delete ch[key];for(const note of ch.notes)delete note.terms;}
 const class9={id:'9',title:b('Class 9','कक्षा 9'),subjects:[b('Science','विज्ञान'),b('Mathematics','गणित'),b('Hindi','हिंदी'),b('English','अंग्रेज़ी'),b('Social Science','सामाजिक विज्ञान')],editionBasis:clean[0].editionBasis,chapters:clean};

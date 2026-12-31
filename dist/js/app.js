@@ -90,12 +90,79 @@ function sidebar(){const query=$('search').value.trim().toLocaleLowerCase();let 
 }
 function tabs(){ $('tabs').innerHTML=Object.entries(words).map(([id,w])=>`<button id="tab-${id}" role="tab" aria-controls="${id}Panel" aria-selected="${tab===id}" tabindex="${tab===id?0:-1}" data-tab="${id}">${label(w.en,w.hi)}</button>`).join('');for(let id of Object.keys(words))$(id+'Panel').hidden=tab!==id;lab?.setActive(chapterIndex!==null&&tab==='visual') }
 function switchTab(id,focus=false){tab=id;tabs();if(focus)$('tab-'+id).focus()}
-function notes(c,print=false){return H(words.notes)+(c.editionBasis?`<p class="editionNote">${escape(text(c.editionBasis))}</p>`:'')+(c.conceptMap?`<article class="card conceptMap">${H(B('Concept map','अवधारणा मानचित्र'),3)}${P(state.language==='en'?(c.conceptMapEn||c.conceptMap):c.conceptMap)}</article>`:'')+c.notes.map((n,i)=>`<article class="card notesSection">${H(n.title,3,print?'':`note-${i}`)}${n.paragraphs.map(P).join('')}<ul>${n.points.map(p=>`<li>${escape(text(p))}</li>`).join('')}</ul>${n.inTextQuestion?`<div class="inTextQuestion">${H(B('Pause and think','रुककर सोचें'),4)}${P(n.inTextQuestion.question)}<details><summary>${label('Check your idea','अपना विचार जाँचें')}</summary>${P(n.inTextQuestion.answer)}</details></div>`:''}</article>`).join('')+(c.formulas.length?`<article class="card">${H(B('Formula cards','सूत्र कार्ड'),3)}<div class="formulaGrid">${c.formulas.map(f=>`<div class="formulaCard"><div class="formulaExpression">${escape(f.expression)}</div>${P(f.meaning)}${P(f.units)}</div>`).join('')}</div></article>`:'')+`<article class="card commonMistake">${H(B('Common mistakes','सामान्य गलतियाँ'),3)}${P(c.mistake)}</article><article class="card revision">${H(B('5-line revision','5 पंक्तियों में पुनरावृत्ति'),3)}<ol>${c.summary.map(p=>`<li>${escape(text(p))}</li>`).join('')}</ol></article>`}
+function revisionCard(c,print){
+ const r=c.revision;
+ if(!r)return '';
+ const paragraph=value=>`<p class="body">${escape(both(value))}</p>`;
+ const solution=paragraph(r.solution);
+ return `<article class="card revision">${H(B('Apply the idea','समझकर हल करें'),3)}
+ ${paragraph(r.question)}${print?solution:`<details><summary>${label('See the reasoning','कारण समझें')}</summary>${solution}</details>`}
+ <strong>${label('Remember','याद रखें')}</strong>${paragraph(r.takeaway)}</article>`;
+}
+function notes(c,print=false){return H(words.notes)+revisionCard(c,print)+(c.editionBasis?`<p class="editionNote">${escape(text(c.editionBasis))}</p>`:'')+(c.conceptMap?`<article class="card conceptMap">${H(B('Concept map','अवधारणा मानचित्र'),3)}${P(state.language==='en'?(c.conceptMapEn||c.conceptMap):c.conceptMap)}</article>`:'')+c.notes.map((n,i)=>`<article class="card notesSection">${H(n.title,3,print?'':`note-${i}`)}${n.paragraphs.map(P).join('')}<ul>${n.points.map(p=>`<li>${escape(text(p))}</li>`).join('')}</ul>${n.inTextQuestion?`<div class="inTextQuestion">${H(B('Pause and think','रुककर सोचें'),4)}${P(n.inTextQuestion.question)}<details><summary>${label('Check your idea','अपना विचार जाँचें')}</summary>${P(n.inTextQuestion.answer)}</details></div>`:''}</article>`).join('')+(c.formulas.length?`<article class="card">${H(B('Formula cards','सूत्र कार्ड'),3)}<div class="formulaGrid">${c.formulas.map(f=>`<div class="formulaCard"><div class="formulaExpression">${escape(f.expression)}</div>${P(f.meaning)}${P(f.units)}</div>`).join('')}</div></article>`:'')+`<article class="card commonMistake">${H(B('Common mistakes','सामान्य गलतियाँ'),3)}${P(c.mistake)}</article><article class="card revision">${H(B('5-line revision','5 पंक्तियों में पुनरावृत्ति'),3)}<ol>${c.summary.map(p=>`<li>${escape(text(p))}</li>`).join('')}</ol></article>`}
 function examples(c){return H(words.examples)+c.examples.map((e,i)=>`<article class="card example"><span class="exampleLevel">${label(e.level,{Easy:'सरल',Medium:'मध्यम',Challenge:'चुनौती'}[e.level]||e.level)}</span>${H(B('Example '+(i+1),'उदाहरण '+(i+1)),3)}${P(e.question)}<dl class="exampleSteps">${[[B('Given','दिया है'),e.given],[B('To find','ज्ञात करना है'),e.find],[B('Formula / idea','सूत्र / विचार'),e.formula]].map(([k,v])=>`<dt>${label(k.en,k.hi)}</dt><dd>${escape(text(v))}</dd>`).join('')}<dt>${label('Steps','हल के चरण')}</dt><dd><ol>${e.steps.map(s=>`<li>${escape(text(s))}</li>`).join('')}</ol></dd></dl><div class="answerBox">${label('Answer','उत्तर')}${P(e.answer)}</div></article>`).join('')}
 function written(c,print=false){return `<article class="card">${H(B('Written test','लिखित परीक्षा'),3)}<p class="chip">${label('12 marks · 25 minutes · 6 × 2 marks','12 अंक · 25 मिनट · 6 × 2 अंक')}</p><ol class="writtenList">${c.written.map(q=>`<li>${P(q.question)}${print?'<div class="writingLines"></div>':`<details><summary>${label('Show answer hint','उत्तर का संकेत दिखाएँ')}</summary>${P(q.answer)}</details>`}</li>`).join('')}</ol></article>`}
-function practice(){let c=C(),key=chapterKey(c),q=quizState[key]||(quizState[key]={answers:{},checked:false});const count=Object.values(state.mistakes).filter(m=>String(m.classId||'9')===state.selectedClass&&chapters.some(c=>c.id===m.chapter)).length;$('practicePanel').innerHTML=H(words.practice)+`<nav id="practiceTabs" class="practiceTabs" role="tablist" aria-label="Practice sections | अभ्यास के भाग"><button id="practice-quiz" role="tab" data-practice="quiz" aria-controls="practiceQuestions" aria-selected="${practiceTab==='quiz'}" tabindex="${practiceTab==='quiz'?0:-1}">${label('Quiz & written test','क्विज़ व लिखित परीक्षा')}</button><button id="practice-mistakes" role="tab" data-practice="mistakes" aria-controls="mistakeNotebook" aria-selected="${practiceTab==='mistakes'}" tabindex="${practiceTab==='mistakes'?0:-1}">${label('Mistake notebook','गलतियों की नोटबुक')} <span class="countBadge">${count}</span></button></nav><div id="practiceQuestions" role="tabpanel" aria-labelledby="practice-quiz" ${practiceTab==='quiz'?'':'hidden'}>`+`<article class="card">${H(B('Quick MCQs','बहुविकल्पीय प्रश्न'),3)}<p>${escape(text(B('Choose one answer per question, then check. Every option includes a reason after checking.','हर प्रश्न का 1 उत्तर चुनकर जाँचें। जाँचने पर हर विकल्प का कारण मिलेगा।')))}</p><form id="quizForm">${c.quiz.map((item,i)=>`<fieldset class="quizItem"><legend>${i+1}. ${escape(text(item.question))}</legend>${item.options.map((o,j)=>`<label class="option ${q.checked?(j===item.correct?'isCorrect':q.answers[i]===j?'isWrong':''):''}"><span><input type="radio" name="quiz-${i}" value="${j}" data-question="${i}" ${q.answers[i]===j?'checked':''} ${q.checked?'disabled':''}> ${escape(text(o.text))}</span>${q.checked?`<span class="optionReason">${j===item.correct?'✓ ':q.answers[i]===j?'✗ ':''}${escape(text(o.reason))}</span>`:''}</label>`).join('')}</fieldset>`).join('')}<div id="quizScore" class="score" role="status">${q.checked?escape(both(B(`Score: ${q.score} / ${c.quiz.length}`,`अंक: ${q.score} / ${c.quiz.length}`))):''}</div><button type="submit" class="primary" ${q.checked?'disabled':''}>${label('Check answers','उत्तर जाँचें')}</button> <button type="button" id="retryQuiz">${label('Try again','फिर प्रयास करें')}</button></form></article>`+written(c)+`</div><div id="mistakeNotebook" role="tabpanel" aria-labelledby="practice-mistakes" ${practiceTab==='mistakes'?'':'hidden'}>${mistakesHTML()}</div>`;
- $('quizForm').addEventListener('change',e=>{if(e.target.dataset.question!==undefined)q.answers[e.target.dataset.question]=Number(e.target.value)});
- $('quizForm').addEventListener('submit',e=>{e.preventDefault();q.checked=true;q.score=c.quiz.reduce((n,item,i)=>n+(q.answers[i]===item.correct?1:0),0);const old=state.scores[key]||0,oldTotal=state.scoreTotals[key]||c.quiz.length;if(q.score/c.quiz.length>=old/oldTotal){state.scores[key]=q.score;state.scoreTotals[key]=c.quiz.length;}c.quiz.forEach((item,i)=>{if(q.answers[i]!==undefined&&q.answers[i]!==item.correct)state.mistakes[key+':'+i]={chapter:c.id,classId:state.selectedClass,question:i,selected:q.answers[i]}});save();sidebar();practice();$('quizScore').scrollIntoView({block:'center'});});
+// Keep the radio groups mounted while the learner moves between questions.
+function quizNavigation(q, items) {
+ const form=$('quizForm'), fields=[...form.querySelectorAll('.quizItem')];
+ const size=items.length, steps=[...form.querySelectorAll('[data-step]')];
+ const missed=i=>q.answers[i]!==items[i].correct;
+ function update(){
+  const done=Object.keys(q.answers).length;
+  $('quizCheck').hidden=q.checked||(q.index!==size-1&&done<size);
+  $('quizProgress').value=q.checked?q.score:done;
+  $('quizCount').textContent=both(q.checked
+   ? B(`${Math.round(100*q.score/size)}% correct`,`${Math.round(100*q.score/size)}% सही`)
+   : B(`${done} of ${size} answered`,`${size} में से ${done} उत्तर दिए`));
+  steps.forEach((button,i)=>{
+   button.classList.toggle('answered',q.answers[i]!==undefined);
+   button.setAttribute('aria-current',!q.checked&&i===q.index?'step':'false');
+   if(q.checked) button.textContent=(missed(i)?'✗ ':'✓ ')+(i+1);
+  });
+ }
+ function show(i,focus=true){
+  q.index=i;
+  fields.forEach((field,j)=>field.hidden=!q.checked&&j!==i);
+  $('quizAlert').textContent='';
+  $('quizBack').disabled=i===0;
+  $('quizNext').hidden=q.checked||i===size-1;
+
+  update();
+  if(focus){
+   fields[i].focus({preventScroll:true});
+   fields[i].scrollIntoView({block:'center'});
+  }
+ }
+ steps.forEach((button,i)=>button.onclick=()=>show(i));
+ $('quizBack').onclick=()=>show(q.index-1);
+ $('quizNext').onclick=()=>show(q.index+1);
+ form.onchange=e=>{
+  if(e.target.dataset.question===undefined)return;
+  q.answers[e.target.dataset.question]=Number(e.target.value);
+  $('quizAlert').textContent='';
+  update();
+ };
+ show(q.index??0,false);
+ return ()=>{
+  const missing=items.findIndex((_,i)=>q.answers[i]===undefined);
+  if(missing<0)return true;
+  show(missing);
+  $('quizAlert').textContent=both(B('Choose an answer here before checking.','जाँचने से पहले यहाँ एक उत्तर चुनें।'));
+  return false;
+ };
+}
+function practice(){let c=C(),key=chapterKey(c),q=quizState[key]||(quizState[key]={answers:{},checked:false});const count=Object.values(state.mistakes).filter(m=>String(m.classId||'9')===state.selectedClass&&chapters.some(c=>c.id===m.chapter)).length;$('practicePanel').innerHTML=H(words.practice)+`<nav id="practiceTabs" class="practiceTabs" role="tablist" aria-label="Practice sections | अभ्यास के भाग"><button id="practice-quiz" role="tab" data-practice="quiz" aria-controls="practiceQuestions" aria-selected="${practiceTab==='quiz'}" tabindex="${practiceTab==='quiz'?0:-1}">${label('Quiz & written test','क्विज़ व लिखित परीक्षा')}</button><button id="practice-mistakes" role="tab" data-practice="mistakes" aria-controls="mistakeNotebook" aria-selected="${practiceTab==='mistakes'}" tabindex="${practiceTab==='mistakes'?0:-1}">${label('Mistake notebook','गलतियों की नोटबुक')} <span class="countBadge">${count}</span></button></nav><div id="practiceQuestions" role="tabpanel" aria-labelledby="practice-quiz" ${practiceTab==='quiz'?'':'hidden'}>`+`<article class="card">${H(B('Quick MCQs','बहुविकल्पीय प्रश्न'),3)}<form id="quizForm">
+<div class="quizHeader"><div id="quizScore" tabindex="-1" class="score" role="status">${q.checked?escape(both(B(`Score: ${q.score} / ${c.quiz.length}`,`अंक: ${q.score} / ${c.quiz.length}`))):''}</div><span id="quizCount" role="status"></span></div>
+<progress id="quizProgress" aria-labelledby="quizCount" max="${c.quiz.length}"></progress>
+${q.checked?`<p>${label('Select a number to review the answer. A cross marks a mistake.','उत्तर देखने के लिए संख्या चुनें। क्रॉस का मतलब गलत उत्तर है।')}</p>`:''}
+<div class="quizSteps">${c.quiz.map((_,i)=>`<button type="button" data-step="${i}" class="${q.checked?(q.answers[i]===c.quiz[i].correct?'right':'wrong'):''}">${i+1}</button>`).join('')}</div>
+<p id="quizAlert" role="alert"></p>
+${c.quiz.map((item,i)=>`<fieldset class="quizItem" tabindex="-1"><legend>${i+1}. ${escape(both(item.question))}</legend>${item.options.map((o,j)=>`<label class="option ${q.checked?(j===item.correct?'isCorrect':q.answers[i]===j?'isWrong':''):''}"><span><input type="radio" name="quiz-${i}" value="${j}" data-question="${i}" ${q.answers[i]===j?'checked':''} ${q.checked?'disabled':''}> ${escape(both(o.text))}</span>${q.checked?`<span class="optionReason">${j===item.correct?'✓ ':q.answers[i]===j?'✗ ':''}${escape(both(o.reason))}</span>`:''}</label>`).join('')}</fieldset>`).join('')}<div class="quizActions">
+<button type="button" id="quizBack" ${q.checked?'hidden':''}>${label('Previous','पिछला')}</button>
+<button type="button" id="quizNext" class="primary">${label('Next','अगला')}</button>
+<button id="quizCheck" type="submit" class="primary">${label('Check answers','उत्तर जाँचें')}</button> <button type="button" id="retryQuiz" ${q.checked?'':'hidden'}>${label('Try again','फिर प्रयास करें')}</button></div></form></article>`+written(c)+`</div><div id="mistakeNotebook" role="tabpanel" aria-labelledby="practice-mistakes" ${practiceTab==='mistakes'?'':'hidden'}>${mistakesHTML()}</div>`;
+ const complete=quizNavigation(q,c.quiz);
+ $('quizForm').addEventListener('submit',e=>{e.preventDefault();if(q.checked||!complete())return;q.checked=true;q.score=c.quiz.reduce((n,item,i)=>n+(q.answers[i]===item.correct?1:0),0);const old=state.scores[key]||0,oldTotal=state.scoreTotals[key]||c.quiz.length;if(q.score/c.quiz.length>=old/oldTotal){state.scores[key]=q.score;state.scoreTotals[key]=c.quiz.length;}c.quiz.forEach((item,i)=>{if(q.answers[i]!==undefined&&q.answers[i]!==item.correct)state.mistakes[key+':'+i]={chapter:c.id,classId:state.selectedClass,question:i,selected:q.answers[i]}});save();sidebar();practice();$('quizScore').focus({preventScroll:true});$('quizScore').scrollIntoView({block:'center'});});
  $('retryQuiz').onclick=()=>{quizState[key]={answers:{},checked:false};practice();document.querySelector('#quizForm input')?.focus()};
  $('practiceTabs').onclick=e=>{let el=e.target.closest('[data-practice]');if(el){practiceTab=el.dataset.practice;practice();$('practice-'+practiceTab).focus()}};$('practiceTabs').onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();practiceTab=e.key==='Home'?'quiz':e.key==='End'?'mistakes':practiceTab==='quiz'?'mistakes':'quiz';practice();$('practice-'+practiceTab).focus()}};
  $('practicePanel').querySelectorAll('[data-review]').forEach(el=>el.onclick=()=>{delete state.mistakes[el.dataset.review];save();practice()})
