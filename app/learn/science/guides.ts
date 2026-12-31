@@ -67,8 +67,8 @@ export const guides: Record<string, Guide> = {
         "Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s)। सल्फेट आयन विलयन में ही रहता है।",
       ),
       b(
-        "Copper ions gain the electrons and form the coating. The blue fades as Cu²⁺ is consumed. Fe²⁺ gives a pale green tint. Rust would contain iron oxides.",
-        "ताँबे के आयन इलेक्ट्रॉन पाकर परत बनाते हैं। Cu²⁺ घटने से नीला रंग फीका पड़ता है और Fe²⁺ हल्का हरा रंग देता है। जंग में लोहे के ऑक्साइड होते हैं।",
+        "The coating is copper, not rust. Cu²⁺ ions gain electrons to form copper metal. The blue fades as Cu²⁺ is consumed. Fe²⁺ gives a pale green tint. Rust would contain iron oxides.",
+        "यह ताँबे की परत है, जंग नहीं। Cu²⁺ आयन इलेक्ट्रॉन पाकर ताँबा बनाते हैं। Cu²⁺ घटने से नीला रंग फीका पड़ता है और Fe²⁺ हल्का हरा रंग देता है। जंग में लोहे के ऑक्साइड होते हैं।",
       ),
     ],
   },
@@ -168,8 +168,8 @@ export const guides: Record<string, Guide> = {
         "ऊँचे ताप पर ZnO + C → Zn + CO। कार्बन ZnO से ऑक्सीजन हटाता है।",
       ),
       b(
-        "For sodium, use electrolysis of molten NaCl. At the cathode Na⁺ + e⁻ → Na.",
-        "सोडियम के लिए गलित NaCl का विद्युत अपघटन किया जाता है। कैथोड पर Na⁺ + e⁻ → Na।",
+        "Carbon can remove oxygen from ZnO but cannot reduce sodium oxide under these conditions. For sodium, use electrolysis of molten NaCl. At the cathode Na⁺ + e⁻ → Na.",
+        "कार्बन ZnO से ऑक्सीजन हटा सकता है, पर इन परिस्थितियों में सोडियम ऑक्साइड से नहीं। सोडियम के लिए गलित NaCl का विद्युत अपघटन किया जाता है। कैथोड पर Na⁺ + e⁻ → Na।",
       ),
     ],
   },
@@ -563,8 +563,8 @@ export const guides: Record<string, Guide> = {
         "4 Ω पर 36 × 10 / 4 = 90 J और 12 Ω पर 36 × 10 / 12 = 30 J मिलता है।",
       ),
       b(
-        "The 4 Ω resistor releases three times as much heat. In series the same current passes through both and H = I²Rt reverses the comparison.",
-        "4 Ω का प्रतिरोध तीन गुनी ऊष्मा देता है। श्रेणीक्रम में धारा समान होती है और H = I²Rt से तुलना उलट जाती है।",
+        "The 4 Ω resistor releases 90 J, three times the 30 J released by the 12 Ω resistor. In series the same current passes through both and H = I²Rt reverses the comparison.",
+        "4 Ω का प्रतिरोधक 90 J ऊष्मा देता है, जो 12 Ω के प्रतिरोधक की 30 J ऊष्मा की तीन गुनी है। श्रेणीक्रम में धारा समान होती है और H = I²Rt से तुलना उलट जाती है।",
       ),
     ],
   },
@@ -668,8 +668,8 @@ export const guides: Record<string, Guide> = {
         "लगभग 10% के नियम से 10,000 × (0.1)⁴ = 1 J। वास्तविक दक्षता बदल सकती है।",
       ),
       b(
-        "A persistent pesticide may accumulate in tissues and become more concentrated at higher levels. Its concentration cannot be calculated from the 10% energy rule.",
-        "स्थायी कीटनाशक ऊतकों में जमा होकर ऊपरी स्तरों पर अधिक सांद्र हो सकता है। उसकी सांद्रता ऊर्जा के 10% नियम से नहीं निकलती।",
+        "About 1 J reaches the hawk. A persistent pesticide may accumulate in tissues and become more concentrated at higher levels. Its concentration cannot be calculated from the 10% energy rule.",
+        "बाज़ तक लगभग 1 J ऊर्जा पहुँचती है। स्थायी कीटनाशक ऊतकों में जमा होकर ऊपरी स्तरों पर अधिक सांद्र हो सकता है। उसकी सांद्रता ऊर्जा के 10% नियम से नहीं निकलती।",
       ),
     ],
   },

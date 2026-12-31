@@ -175,3 +175,49 @@
     break-after: avoid;
   }
 }
+.scienceNotes :is(.snDefinition, .snAnswer) {
+  --marker: var(--green);
+  background: color-mix(in srgb, var(--marker) 10%, var(--paper));
+  border-left: 4px solid var(--marker);
+  padding: 12px 16px;
+  border-radius: 3px 12px 12px 3px;
+  font-weight: 600;
+  line-height: 1.65;
+  margin: 12px 0;
+  break-inside: avoid;
+}
+.scienceNotes .snDefinition {
+  --marker: #ffd65c;
+  background: #ffd65c1c;
+}
+.light .scienceNotes .snDefinition {
+  --marker: #865800;
+  background: #fff5cb;
+}
+.scienceNotes :is(.snDefinition, .snAnswer) strong {
+  display: block;
+  color: var(--marker);
+  font-size: 0.86rem;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+.scienceNotes h4 {
+  margin: 20px 0 6px;
+  break-after: avoid;
+}
+@media print {
+  .scienceNotes .snRepeated {
+    display: none;
+  }
+  .site .scienceNotes .snDefinition {
+    --marker: #735100;
+    background: #fff7cc;
+  }
+  .site .scienceNotes .snAnswer {
+    --marker: #075545;
+    background: #e5f6ed;
+  }
+  .scienceNotes :is(.snDefinition, .snAnswer) {
+    print-color-adjust: exact;
+  }
+}

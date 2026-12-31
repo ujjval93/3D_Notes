@@ -46,3 +46,14 @@ for (const c of chapters)
         assert.ok(value[lang]?.trim(), JSON.stringify(value));
     }
   });
+const definitions = JSON.parse(read("../app/learn/science/definitions.json"));
+test("Each science topic has a bilingual definition and a direct answer", () => {
+  const notes = chapters.flatMap((c) => c.notes);
+  assert.equal(Object.keys(definitions).length, notes.length);
+  for (const n of notes) {
+    for (const lang of ["hi", "en"]) {
+      assert.ok(definitions[n.title.en]?.[lang]?.trim(), n.title.en);
+      assert.ok(n.inTextQuestion?.answer[lang]?.trim(), n.title.en);
+    }
+  }
+});

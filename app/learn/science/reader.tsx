@@ -3,7 +3,27 @@ import { Printer, ArrowUp } from "lucide-react";
 import { useText, type Words } from "../../shell";
 import type { Chapter } from "../../library";
 import { guides } from "./guides";
+import glossary from "./definitions.json";
 import "./reader.css";
+
+const definitions: Record<string, Words> = glossary;
+function Highlight({
+  children,
+  definition = false,
+}: {
+  children: React.ReactNode;
+  definition?: boolean;
+}) {
+  const t = useText();
+  return (
+    <div className={definition ? "snDefinition" : "snAnswer"}>
+      <strong>
+        {definition ? t("Definition", "परिभाषा") : t("Answer", "उत्तर")}
+      </strong>
+      {children}
+    </div>
+  );
+}
 
 type ScienceChapter = Chapter & {
   summary: Words[];
@@ -107,35 +127,56 @@ export default function ScienceReader({ data }: { data: Chapter }) {
         <h3>{t(g.question)}</h3>
         <ol>
           {g.solution.map((v, i) => (
-            <li key={i}>{t(v)}</li>
+            <li key={i}>
+              {i === g.solution.length - 1 ? (
+                <Highlight>{t(v)}</Highlight>
+              ) : (
+                t(v)
+              )}
+            </li>
           ))}
         </ol>
       </section>
-      {c.notes.map((n, i) => (
-        <article key={i} className="panel" tabIndex={-1} id={"topic" + i}>
-          <h3>
-            <span>{String(i + 1).padStart(2, "0")} · </span>
-            {t(n.title)}
-          </h3>
-          {n.paragraphs?.map((v, j) => (
-            <p key={j}>{t(v)}</p>
-          ))}
-          <ul>
-            {n.points?.map((v, j) => (
-              <li key={j}>{t(v)}</li>
-            ))}
-          </ul>
-          {n.inTextQuestion &&
-            !c.written.some(
-              (q) => t(q.question) === t(n.inTextQuestion?.question),
-            ) && (
-              <details>
-                <summary>{t(n.inTextQuestion.question)}</summary>
-                <p>{t(n.inTextQuestion.answer)}</p>
-              </details>
+      {c.notes.map((n, i) => {
+        const definition = t(
+          definitions[typeof n.title === "string" ? n.title : n.title.en],
+        );
+        const question = n.inTextQuestion;
+        const points = n.points?.filter((v) => t(v) !== t(question?.answer));
+        const repeated =
+          question &&
+          c.written.some((q) => t(q.question) === t(question.question));
+        return (
+          <article key={i} className="panel" tabIndex={-1} id={"topic" + i}>
+            <h3>
+              <span>{String(i + 1).padStart(2, "0")} · </span>
+              {t(n.title)}
+            </h3>
+            {definition && <Highlight definition>{definition}</Highlight>}
+            {n.paragraphs?.map((v, j) => {
+              const text = t(v);
+              const body =
+                j === 0 && definition && text.startsWith(definition)
+                  ? text.slice(definition.length).trimStart()
+                  : text;
+              return body ? <p key={j}>{body}</p> : null;
+            })}
+            {points && points.length > 0 && (
+              <ul>
+                {points.map((v, j) => (
+                  <li key={j}>{t(v)}</li>
+                ))}
+              </ul>
             )}
-        </article>
-      ))}
+            {question && (
+              <div className={repeated ? "snRepeated" : undefined}>
+                <h4>{t(question.question)}</h4>
+                <Highlight>{t(question.answer)}</Highlight>
+              </div>
+            )}
+          </article>
+        );
+      })}
       <section className="panel" tabIndex={-1} id="review">
         <h3>{revision}</h3>
         <ul>
@@ -169,7 +210,7 @@ export default function ScienceReader({ data }: { data: Chapter }) {
             <summary>
               {i + 1}. {t(q.question)}
             </summary>
-            <p>{t(q.answer)}</p>
+            <Highlight>{t(q.answer)}</Highlight>
           </details>
         ))}
       </section>

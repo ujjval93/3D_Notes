@@ -1,0 +1,418 @@
+{
+  "Recognising a chemical change": {
+    "en": "A chemical reaction makes substances with a different chemical identity.",
+    "hi": "रासायनिक अभिक्रिया (Chemical reaction) में ऐसे पदार्थ बनते हैं जिनकी रासायनिक पहचान प्रारम्भिक पदार्थों से अलग होती है।"
+  },
+  "Writing and balancing equations": {
+    "en": "A skeletal equation shows correct chemical formulae but may have unequal atom counts.",
+    "hi": "अस्थिपंजर समीकरण (Skeletal equation) में सही रासायनिक सूत्र लिखे होते हैं, पर दोनों ओर परमाणुओं की संख्या समान होना आवश्यक नहीं है।"
+  },
+  "Combination and energy release": {
+    "en": "In a combination reaction, two or more reactants form a single product.",
+    "hi": "संयोजन अभिक्रिया (Combination reaction) में दो या अधिक अभिकारकों से एक उत्पाद बनता है।"
+  },
+  "Decomposition and sources of energy": {
+    "en": "Decomposition splits one reactant into two or more products.",
+    "hi": "वियोजन अभिक्रिया (Decomposition reaction) में एक अभिकारक टूटकर दो या अधिक उत्पाद बनाता है।"
+  },
+  "Displacement and relative reactivity": {
+    "en": "Displacement occurs when a more reactive element replaces a less reactive one in a compound.",
+    "hi": "विस्थापन में अधिक सक्रिय तत्व किसी यौगिक से कम सक्रिय तत्व को हटाकर उसका स्थान लेता है।"
+  },
+  "Double displacement and precipitates": {
+    "en": "Double displacement involves exchange of ions between suitable reactants.",
+    "hi": "द्विविस्थापन अभिक्रिया (Double displacement reaction) में उपयुक्त अभिकारकों के आयनों का विनिमय होता है।"
+  },
+  "Oxidation and reduction together": {
+    "en": "At this level, oxidation can be recognised as gain of oxygen or loss of hydrogen; reduction as loss of oxygen or gain of hydrogen.",
+    "hi": "इस स्तर पर ऑक्सीकरण (Oxidation) को ऑक्सीजन के जुड़ने या हाइड्रोजन के हटने से पहचान सकते हैं।"
+  },
+  "Corrosion, rancidity and prevention": {
+    "en": "Corrosion is the gradual attack on a metal by substances in its surroundings.",
+    "hi": "संक्षारण (Corrosion) में परिवेश के पदार्थ धातु पर धीरे-धीरे आक्रमण करते हैं।"
+  },
+  "Indicators and aqueous ions": {
+    "en": "An indicator changes colour in an acidic or basic medium; it helps classify a sample without tasting it.",
+    "hi": "सूचक (Indicator) अम्लीय या क्षारकीय माध्यम में रंग बदलता है और बिना चखे नमूने की प्रकृति पहचानने में सहायता करता है।"
+  },
+  "Reactions of acids": {
+    "en": "An acid is a substance that increases the concentration of hydronium ions (H₃O⁺) in water.",
+    "hi": "अम्ल वह पदार्थ है जो जल में हाइड्रोनियम आयनों (H₃O⁺) की सांद्रता बढ़ाता है।"
+  },
+  "Bases and neutralisation": {
+    "en": "Neutralisation is the reaction of an acid with a base to form salt and water.",
+    "hi": "उदासीनीकरण (Neutralisation) में अम्ल और क्षारक से लवण तथा जल बनते हैं।"
+  },
+  "The pH scale and everyday importance": {
+    "en": "The pH scale expresses acidity or basicity of aqueous solutions.",
+    "hi": "pH पैमाना जलीय विलयन की अम्लीयता या क्षारकीयता व्यक्त करता है।"
+  },
+  "Common salt and the chlor-alkali process": {
+    "en": "The chlor-alkali process uses electricity to split brine into chlorine, hydrogen and sodium hydroxide.",
+    "hi": "क्लोर-क्षार प्रक्रिया में नमक के जलीय विलयन के विद्युत अपघटन से क्लोरीन, हाइड्रोजन और सोडियम हाइड्रॉक्साइड बनते हैं।"
+  },
+  "Baking soda and washing soda": {
+    "en": "Baking soda is sodium hydrogencarbonate, NaHCO3, a mild basic salt.",
+    "hi": "बेकिंग सोडा सोडियम हाइड्रोजनकार्बोनेट NaHCO3 है और हल्का क्षारकीय लवण है।"
+  },
+  "Crystal water, gypsum and plaster": {
+    "en": "Water of crystallisation is a fixed number of water molecules present in a formula unit of a crystalline salt.",
+    "hi": "क्रिस्टलन का जल (Water of crystallisation) किसी क्रिस्टलीय लवण की सूत्र इकाई में उपस्थित जल अणुओं की निश्चित संख्या है।"
+  },
+  "Salt solutions and careful comparisons": {
+    "en": "Salts are ionic substances formed in many reactions, including neutralisation.",
+    "hi": "लवण (Salts) कई अभिक्रियाओं में बनने वाले आयनिक पदार्थ हैं, जिनमें उदासीनीकरण भी शामिल है।"
+  },
+  "Properties and important exceptions": {
+    "en": "Malleability is the ability to be hammered into sheets. Ductility is the ability to be drawn into wires.",
+    "hi": "आघातवर्धनीयता पीटकर चादर बनाने का गुण है। तन्यता तार के रूप में खींचे जा सकने का गुण है।"
+  },
+  "Oxides and reactions with oxygen": {
+    "en": "Amphoteric oxides react with both acids and bases to form salt and water.",
+    "hi": "उभयधर्मी ऑक्साइड अम्ल और क्षारक दोनों से अभिक्रिया करके लवण और जल बनाते हैं।"
+  },
+  "Water, steam and dilute acids": {
+    "en": "Steam is water in its gaseous state. Some metals, such as iron, react with steam but not with cold water.",
+    "hi": "भाप जल की गैसीय अवस्था है। लोहे जैसी कुछ धातुएँ भाप से अभिक्रिया करती हैं पर ठंडे जल से नहीं।"
+  },
+  "The reactivity series and displacement": {
+    "en": "The reactivity series orders common metals by their tendency to lose electrons and form positive ions in the school comparisons.",
+    "hi": "सक्रियता श्रेणी (Reactivity series) विद्यालयी तुलना में धातुओं के इलेक्ट्रॉन खोकर धनायन बनने की प्रवृत्ति का क्रम देती है।"
+  },
+  "Ionic bonding and properties": {
+    "en": "An ionic bond is the electrostatic attraction between oppositely charged ions.",
+    "hi": "विपरीत आवेश वाले आयनों के बीच स्थिरवैद्युत आकर्षण को आयनिक बंध कहते हैं।"
+  },
+  "Ores and extraction strategies": {
+    "en": "An ore is a mineral or rock from which a metal can be extracted economically.",
+    "hi": "जिस खनिज या चट्टान से धातु का निष्कर्षण आर्थिक रूप से लाभदायक हो, उसे अयस्क कहते हैं।"
+  },
+  "Refining and alloys": {
+    "en": "Refining is the removal of impurities from an extracted metal.",
+    "hi": "निकाली गई धातु से अशुद्धियाँ हटाने की प्रक्रिया परिष्करण कहलाती है।"
+  },
+  "Corrosion and protective strategies": {
+    "en": "Galvanisation protects iron or steel from rusting by coating it with zinc.",
+    "hi": "लोहे या इस्पात पर जस्ते की परत चढ़ाकर उसे जंग से बचाना यशदलेपन कहलाता है।"
+  },
+  "Carbon bonds and versatility": {
+    "en": "Catenation is the ability of an element to bond with its own atoms to form chains or rings.",
+    "hi": "किसी तत्व के परमाणुओं का आपस में बंध बनाकर शृंखलाएँ या वलय बनाने का गुण शृंखलन कहलाता है।"
+  },
+  "Saturated and unsaturated compounds": {
+    "en": "Hydrocarbons contain only carbon and hydrogen.",
+    "hi": "हाइड्रोकार्बन (Hydrocarbons) में केवल कार्बन और हाइड्रोजन होते हैं।"
+  },
+  "Homologous series and structure": {
+    "en": "A homologous series groups compounds with the same functional group and similar chemical properties, where successive members differ by CH2.",
+    "hi": "समजातीय श्रेणी (Homologous series) में समान क्रियात्मक समूह और मिलते-जुलते रासायनिक गुण वाले यौगिक आते हैं।"
+  },
+  "Reading and naming functional groups": {
+    "en": "A functional group is an atom or group of atoms that gives an organic compound its characteristic reactions.",
+    "hi": "कार्बनिक यौगिक की विशिष्ट अभिक्रियाओं के लिए उत्तरदायी परमाणु या परमाणुओं का समूह प्रकार्यात्मक समूह कहलाता है।"
+  },
+  "Combustion, oxidation, addition and substitution": {
+    "en": "Combustion is a reaction with oxygen that releases heat and often light.",
+    "hi": "दहन ऑक्सीजन के साथ होने वाली अभिक्रिया है जिसमें ऊष्मा और प्रायः प्रकाश निकलता है।"
+  },
+  "Ethanol and its transformations": {
+    "en": "Ethanol, C2H5OH, is a liquid alcohol used as a solvent and in several industrial applications.",
+    "hi": "एथेनॉल C2H5OH एक द्रव ऐल्कोहॉल है, जिसका प्रयोग विलायक तथा कई औद्योगिक कामों में होता है।"
+  },
+  "Ethanoic acid, esters and salts": {
+    "en": "Ethanoic acid, CH3COOH, is a weak acid; its dilute solution is the main acid component of vinegar.",
+    "hi": "एथेनोइक अम्ल CH3COOH एक दुर्बल अम्ल है और सिरके का मुख्य अम्लीय घटक है।"
+  },
+  "Soap micelles, hard water and detergents": {
+    "en": "Soaps are sodium or potassium salts of long-chain carboxylic acids.",
+    "hi": "साबुन लंबी शृंखला वाले कार्बोक्सिलिक अम्लों के सोडियम या पोटैशियम लवण हैं।"
+  },
+  "Human nutrition and digestion": {
+    "en": "Digestion breaks complex food into simpler substances that the body can absorb.",
+    "hi": "जटिल भोजन को सरल, अवशोषित हो सकने वाले पदार्थों में बदलना पाचन कहलाता है।"
+  },
+  "Autotrophic nutrition and photosynthesis": {
+    "en": "Photosynthesis is the process by which green plants use light absorbed by chlorophyll to make carbohydrates from carbon dioxide and water.",
+    "hi": "प्रकाश संश्लेषण में हरे पौधे क्लोरोफिल द्वारा अवशोषित प्रकाश की ऊर्जा से कार्बन डाइऑक्साइड और जल से कार्बोहाइड्रेट बनाते हैं।"
+  },
+  "Heart and double circulation": {
+    "en": "In double circulation, blood passes through the heart twice in one complete trip through the lungs and body.",
+    "hi": "दोहरे परिसंचरण में फेफड़ों और शरीर का एक पूरा चक्कर लगाने में रक्त हृदय से दो बार गुजरता है।"
+  },
+  "Cellular respiration and breathing": {
+    "en": "Respiration releases usable chemical energy from food inside cells.",
+    "hi": "श्वसन (Respiration) में कोशिकाओं के भीतर भोजन से उपयोगी रासायनिक ऊर्जा निकलती है।"
+  },
+  "Excretion and the nephron": {
+    "en": "Excretion is the removal of metabolic waste products from the body.",
+    "hi": "शरीर से उपापचय के अपशिष्ट पदार्थों को बाहर निकालना उत्सर्जन कहलाता है।"
+  },
+  "Transport in plants": {
+    "en": "Transpiration is the loss of water as vapour from aerial parts of plants, mainly through stomata.",
+    "hi": "पौधे के वायवीय भागों से मुख्यतः रंध्रों द्वारा जलवाष्प के रूप में जल की हानि वाष्पोत्सर्जन कहलाती है।"
+  },
+  "Exchange surfaces and experimental evidence": {
+    "en": "Diffusion is the net movement of particles from a region of higher concentration to one of lower concentration.",
+    "hi": "कणों का अधिक सांद्रता वाले क्षेत्र से कम सांद्रता वाले क्षेत्र की ओर शुद्ध संचलन विसरण कहलाता है।"
+  },
+  "Life processes work together": {
+    "en": "Life processes are activities that maintain a living organism, such as nutrition, respiration, transport and excretion.",
+    "hi": "जीव को जीवित रखने वाली क्रियाएँ जैव प्रक्रम कहलाती हैं। पोषण, श्वसन, परिवहन और उत्सर्जन इनके उदाहरण हैं।"
+  },
+  "Neurons and the reflex arc": {
+    "en": "A reflex arc is the pathway followed by nerve impulses during a reflex action.",
+    "hi": "प्रतिवर्ती क्रिया के दौरान तंत्रिका आवेग जिस मार्ग से गुजरते हैं, वह प्रतिवर्ती चाप कहलाता है।"
+  },
+  "The brain and voluntary control": {
+    "en": "The central nervous system consists of the brain and spinal cord.",
+    "hi": "केंद्रीय तंत्रिका तंत्र में मस्तिष्क और मेरुरज्जु शामिल हैं।"
+  },
+  "Movement without nerves in plants": {
+    "en": "Turgor pressure is the pressure of the cell contents against the cell wall as water enters a plant cell.",
+    "hi": "पादप कोशिका में जल प्रवेश करने पर कोशिका की सामग्री भित्ति पर जो दबाव डालती है, उसे स्फीति दाब कहते हैं।"
+  },
+  "Tropisms and auxin": {
+    "en": "A tropism is a plant’s growth response towards or away from a directional stimulus.",
+    "hi": "किसी उद्दीपन की ओर या उससे दूर पौधे की दिशात्मक वृद्धि अनुवर्तन कहलाती है।"
+  },
+  "Plant growth regulators": {
+    "en": "Plant hormones are chemical signals that regulate growth and responses at low amounts.",
+    "hi": "पादप हार्मोन कम मात्रा में वृद्धि और प्रतिक्रियाओं को नियंत्रित करने वाले रासायनिक संकेत हैं।"
+  },
+  "Animal hormones and target organs": {
+    "en": "Endocrine glands release hormones into blood rather than through ducts onto a surface.",
+    "hi": "अंतःस्रावी ग्रंथियां (Endocrine glands) हार्मोन को नलिका से सतह पर भेजने के बजाय रक्त में छोड़ती हैं।"
+  },
+  "Feedback and glucose regulation": {
+    "en": "Negative feedback is a control mechanism in which the response counteracts the original change.",
+    "hi": "ऋणात्मक प्रतिपुष्टि वह नियंत्रण प्रक्रिया है जिसमें प्रतिक्रिया मूल परिवर्तन के प्रभाव को घटाती है।"
+  },
+  "Comparing coordination systems": {
+    "en": "Nervous coordination sends rapid signals along connected neurons to particular effectors.",
+    "hi": "तंत्रिका समन्वय जुड़े न्यूरॉनों से विशिष्ट कार्यकारी अंग तक तेजी से संकेत भेजता है।"
+  },
+  "Reproduction and DNA copying": {
+    "en": "Reproduction produces new individuals and maintains the continuity of a species.",
+    "hi": "जनन (Reproduction) नए जीव उत्पन्न करता है और प्रजाति की निरंतरता बनाए रखता है।"
+  },
+  "Fission, budding and fragmentation": {
+    "en": "Asexual reproduction involves one parent without fusion of gametes.",
+    "hi": "अलैंगिक जनन (Asexual reproduction) में युग्मकों के संलयन के बिना एक जनक से संतति बनती है।"
+  },
+  "Vegetative propagation and spores": {
+    "en": "Parts such as stems, roots and leaves can form new plants in vegetative propagation.",
+    "hi": "कायिक प्रवर्धन (Vegetative propagation) में तने, जड़ या पत्ती जैसे भाग नए पौधे बना सकते हैं।"
+  },
+  "Sexual reproduction and gametes": {
+    "en": "Sexual reproduction involves fusion of specialised reproductive cells, or gametes.",
+    "hi": "लैंगिक जनन (Sexual reproduction) में विशिष्ट जनन कोशिकाओं यानी युग्मकों का संलयन होता है।"
+  },
+  "Reproduction in flowering plants": {
+    "en": "Pollination is the transfer of pollen from an anther to the stigma of a flower of the same species.",
+    "hi": "परागकोश से उसी प्रजाति के फूल के वर्तिकाग्र तक परागकणों का पहुँचना परागण कहलाता है।"
+  },
+  "Human reproductive systems and puberty": {
+    "en": "Puberty brings physical changes as reproductive systems mature, with considerable normal variation in timing.",
+    "hi": "यौवनारंभ (Puberty) में जनन तंत्र परिपक्व होने के साथ शारीरिक बदलाव आते हैं।"
+  },
+  "Fertilisation, development and menstruation": {
+    "en": "Fertilisation is the fusion of a male and a female gamete to form a zygote.",
+    "hi": "नर और मादा युग्मक के संलयन से युग्मनज बनने की प्रक्रिया निषेचन कहलाती है।"
+  },
+  "Reproductive health and contraception": {
+    "en": "Reproductive health includes physical wellbeing, informed decisions, respectful relationships and freedom from coercion.",
+    "hi": "जनन स्वास्थ्य में शारीरिक कुशलता, जानकारी पर आधारित निर्णय, सम्मानपूर्ण संबंध और दबाव से स्वतंत्रता शामिल हैं।"
+  },
+  "Mendel and a one-trait cross": {
+    "en": "Heredity is the transmission of biological traits across generations.",
+    "hi": "आनुवंशिकता (Heredity) पीढ़ियों में जैविक लक्षणों का संचार है।"
+  },
+  "Two traits and independent assortment": {
+    "en": "Independent assortment means that the alleles of one gene separate independently of those of another unlinked gene during gamete formation.",
+    "hi": "स्वतंत्र अपव्यूहन में युग्मक बनते समय एक जीन के विकल्प दूसरे असहलग्न जीन के विकल्पों से स्वतंत्र रूप से अलग होते हैं।"
+  },
+  "Chromosomes and human sex determination": {
+    "en": "Sex chromosomes are chromosomes involved in determining biological sex. In humans these are X and Y.",
+    "hi": "लिंग निर्धारण में भाग लेने वाले गुणसूत्र लिंग गुणसूत्र कहलाते हैं। मनुष्यों में ये X और Y हैं।"
+  },
+  "Genes, DNA and expression": {
+    "en": "Chromosomes contain DNA, and a gene is a DNA segment with information contributing to a functional product or biological process.",
+    "hi": "गुणसूत्रों में डीएनए होता है।"
+  },
+  "Paired inheritance and segregation": {
+    "en": "Segregation is the separation of the two alleles of a gene so that each gamete gets only one.",
+    "hi": "पृथक्करण में किसी जीन के दोनों विकल्प अलग होते हैं और प्रत्येक युग्मक को केवल एक विकल्प मिलता है।"
+  },
+  "Inherited traits, environment and acquired change": {
+    "en": "An acquired trait develops during life through experience or environmental influence.",
+    "hi": "जीवनकाल में अनुभव या पर्यावरण के प्रभाव से विकसित लक्षण अर्जित लक्षण कहलाता है।"
+  },
+  "Probability, ratios and sample size": {
+    "en": "A Punnett square lists possible genetic combinations and their model probabilities.",
+    "hi": "पनेट वर्ग संभावित आनुवंशिक संयोजन और मॉडल की प्रायिकताएं देता है।"
+  },
+  "Reading inheritance evidence responsibly": {
+    "en": "Genotype is an organism’s genetic makeup. Phenotype is its observable set of traits.",
+    "hi": "जीव की आनुवंशिक संरचना जीनप्ररूप है। उसके दिखाई देने वाले या मापे जा सकने वाले लक्षण उसका लक्षणप्ररूप हैं।"
+  },
+  "Reflection, rays and image formation": {
+    "en": "Reflection is the return of light into the same medium after it strikes a surface.",
+    "hi": "किसी सतह से टकराकर प्रकाश का उसी माध्यम में लौटना परावर्तन कहलाता है।"
+  },
+  "Spherical mirrors and principal rays": {
+    "en": "A spherical mirror is a small part of a spherical reflecting surface.",
+    "hi": "गोलीय दर्पण (Spherical mirror) किसी गोले की परावर्तक सतह का छोटा भाग है।"
+  },
+  "Mirror images and the Cartesian convention": {
+    "en": "The pole is the centre of the reflecting surface of a spherical mirror. It is the origin for measuring distances.",
+    "hi": "गोलीय दर्पण के परावर्तक पृष्ठ का मध्य बिंदु ध्रुव कहलाता है। दूरियाँ इसी से मापी जाती हैं।"
+  },
+  "Refraction and refractive index": {
+    "en": "Refraction is the bending of light when it enters another medium obliquely and its speed changes.",
+    "hi": "प्रकाश के तिरछे दूसरे माध्यम में प्रवेश करने पर उसकी चाल बदलने से दिशा में होने वाला परिवर्तन अपवर्तन कहलाता है।"
+  },
+  "Glass slabs and everyday observations": {
+    "en": "Lateral displacement is the perpendicular distance between the emergent ray and the original path of the incident ray through a parallel-sided slab.",
+    "hi": "समांतर फलकों वाली पट्टी में निर्गत किरण और आपतित किरण के बढ़ाए गए पथ के बीच की लंबवत दूरी पार्श्व विस्थापन कहलाती है।"
+  },
+  "Lenses and construction of images": {
+    "en": "A lens is a transparent optical element bounded by two surfaces, at least one curved.",
+    "hi": "लेंस (Lens) पारदर्शी पदार्थ का प्रकाशीय भाग है जिसकी कम से कम 1 सतह वक्र होती है।"
+  },
+  "Lens equation, magnification and power": {
+    "en": "Lens power is the reciprocal of focal length in metres. P = 1/f, measured in dioptres.",
+    "hi": "मीटर में व्यक्त फोकस दूरी का व्युत्क्रम लेंस की क्षमता है। P = 1/f का मात्रक डायोप्टर है।"
+  },
+  "Using evidence, models and optical devices": {
+    "en": "Magnification is the ratio of image height to object height, m = hᵢ/hₒ.",
+    "hi": "प्रतिबिंब की ऊँचाई और वस्तु की ऊँचाई का अनुपात आवर्धन कहलाता है। m = hᵢ/hₒ।"
+  },
+  "Eye structures and the retinal image": {
+    "en": "The retina is the light-sensitive layer at the back of the eye on which a real, inverted image forms.",
+    "hi": "दृष्टिपटल आँख के पीछे की प्रकाश-संवेदी परत है जिस पर वास्तविक और उल्टा प्रतिबिंब बनता है।"
+  },
+  "Accommodation and limits of distinct vision": {
+    "en": "Accommodation is the eye lens changing focal length to keep images on the retina while object distance changes.",
+    "hi": "समंजन (Accommodation) नेत्र लेंस की फोकस दूरी बदलने की क्षमता है, जिससे अलग दूरी की वस्तुओं का चित्र रेटिना पर बना रहता है।"
+  },
+  "Myopia and its optical correction": {
+    "en": "In myopia a person can see nearby objects clearly but distant objects are blurred.",
+    "hi": "निकट दृष्टिदोष (Myopia) में व्यक्ति पास की वस्तु स्पष्ट, लेकिन दूर की धुँधली देखता है।"
+  },
+  "Hypermetropia, presbyopia and careful comparisons": {
+    "en": "Hypermetropia is difficulty seeing nearby objects clearly while distant vision may be clearer.",
+    "hi": "दूर दृष्टिदोष (Hypermetropia) में पास की वस्तु स्पष्ट देखने में कठिनाई होती है, जबकि दूर की वस्तु अपेक्षाकृत स्पष्ट हो सकती है।"
+  },
+  "Prisms, white light and dispersion": {
+    "en": "Dispersion is the splitting of white light into its component colours.",
+    "hi": "श्वेत प्रकाश का अपने घटक रंगों में विभाजित होना वर्ण विक्षेपण कहलाता है।"
+  },
+  "Atmospheric refraction and apparent positions": {
+    "en": "Atmospheric refraction is the bending of light as it travels through air of varying refractive index.",
+    "hi": "भिन्न अपवर्तनांक वाली वायु से गुजरते समय प्रकाश का मुड़ना वायुमंडलीय अपवर्तन कहलाता है।"
+  },
+  "Scattering, blue sky and red sunlight": {
+    "en": "Scattering redirects light through interaction with particles.",
+    "hi": "प्रकीर्णन (Scattering) में कणों से अंतःक्रिया के कारण प्रकाश अलग दिशाओं में जाता है।"
+  },
+  "Linking eye optics and colour observations": {
+    "en": "The visible spectrum is the range of wavelengths of light detectable by the human eye.",
+    "hi": "प्रकाश की तरंगदैर्घ्यों का वह परास जिसे मानव आँख देख सकती है, दृश्य वर्णक्रम कहलाता है।"
+  },
+  "Charge, current and a complete circuit": {
+    "en": "Electric current is the rate at which net charge passes through a cross-section of a conductor.",
+    "hi": "विद्युत धारा (Electric current) चालक के अनुप्रस्थ काट से गुजरने वाले शुद्ध आवेश की दर है।"
+  },
+  "Potential difference, work and measurement": {
+    "en": "Potential difference tells us how much energy is transferred per unit charge between two points.",
+    "hi": "विभवांतर (Potential difference) बताता है कि 2 बिंदुओं के बीच प्रति इकाई आवेश कितनी ऊर्जा स्थानांतरित होती है।"
+  },
+  "Ohm’s law and the V–I graph": {
+    "en": "For a conductor maintained at constant temperature and other physical conditions, current is proportional to the potential difference across it.",
+    "hi": "तापमान तथा अन्य भौतिक स्थितियाँ स्थिर रहने पर किसी चालक की धारा उसके सिरों के विभवांतर के समानुपाती होती है।"
+  },
+  "Resistance, dimensions and resistivity": {
+    "en": "Resistance is the opposition a conductor offers to electric current. R = V/I, measured in ohms (Ω).",
+    "hi": "चालक द्वारा विद्युत धारा के प्रवाह में उत्पन्न विरोध प्रतिरोध कहलाता है। R = V/I का मात्रक ओम (Ω) है।"
+  },
+  "Resistors in series": {
+    "en": "Resistors are in series when the same current passes through each in a single unbranched path.",
+    "hi": "जब एक ही अविभाजित पथ में हर प्रतिरोधक से समान धारा गुजरती है, वे श्रेणीक्रम (Series) में हैं।"
+  },
+  "Parallel branches and household logic": {
+    "en": "Resistors are in parallel when both ends connect to the same two junctions.",
+    "hi": "पार्श्वक्रम (Parallel) में प्रतिरोधकों के दोनों सिरे समान 2 जोड़ बिंदुओं से जुड़े होते हैं।"
+  },
+  "Heating effect and electrical power": {
+    "en": "Electric power is the rate of transfer of electrical energy. P = VI, measured in watts.",
+    "hi": "विद्युत ऊर्जा के स्थानांतरण की दर विद्युत शक्ति कहलाती है। P = VI का मात्रक वाट है।"
+  },
+  "Energy bills, units and numerical checks": {
+    "en": "One kilowatt-hour is the energy used by a 1 kW device in one hour. 1 kWh = 3.6 × 10⁶ J.",
+    "hi": "एक किलोवाट की युक्ति द्वारा एक घंटे में खर्च ऊर्जा एक किलोवाट-घंटा है। 1 kWh = 3.6 × 10⁶ J।"
+  },
+  "Magnetic fields and compass evidence": {
+    "en": "A magnetic field is the region around a magnet or current-carrying conductor where magnetic forces can be detected.",
+    "hi": "चुंबक या धारावाही चालक के आसपास का वह क्षेत्र जहाँ चुंबकीय बल का प्रभाव महसूस होता है, चुंबकीय क्षेत्र कहलाता है।"
+  },
+  "A straight wire and the right-hand thumb rule": {
+    "en": "In the right-hand thumb rule, the thumb points along the current and the curled fingers show the magnetic field direction around the wire.",
+    "hi": "दक्षिण-हस्त अंगुष्ठ नियम में अँगूठा धारा की ओर रखने पर मुड़ी हुई उँगलियाँ तार के चारों ओर चुंबकीय क्षेत्र की दिशा बताती हैं।"
+  },
+  "Circular loops and adding field contributions": {
+    "en": "A circular current loop is a wire bent into a circle carrying an electric current. Its field at the centre is perpendicular to the loop.",
+    "hi": "वृत्त के आकार में मुड़ा धारावाही तार वृत्ताकार धारावाही पाश है। केंद्र पर चुंबकीय क्षेत्र पाश के तल के लंबवत होता है।"
+  },
+  "Solenoids and electromagnets": {
+    "en": "A solenoid is a coil with many turns of insulated wire wound in a cylinder.",
+    "hi": "परिनालिका (Solenoid) बेलन पर लिपटे विद्युतरोधी तार के अनेक फेरों की कुंडली है।"
+  },
+  "Force on a conductor in a magnetic field": {
+    "en": "The magnetic force on a current-carrying wire acts perpendicular to both the current and the field when they are not parallel or antiparallel.",
+    "hi": "धारा और क्षेत्र के एक ही रेखा में न होने पर तार पर चुंबकीय बल, धारा और क्षेत्र दोनों के लंबवत लगता है।"
+  },
+  "Domestic circuits and independent branches": {
+    "en": "In a parallel circuit, appliances connect across the same two points and receive the same potential difference.",
+    "hi": "पार्श्वक्रम परिपथ में उपकरण एक ही दो बिंदुओं के बीच जुड़े होते हैं और उन्हें समान विभवांतर मिलता है।"
+  },
+  "Overload, short circuit, fuse and earthing": {
+    "en": "Overloading means current demand exceeds the safe rating of a circuit, often because too many high-power loads are used together.",
+    "hi": "अतिभारण (Overloading) में परिपथ से माँगी धारा उसकी सुरक्षित सीमा से अधिक होती है; अक्सर अनेक अधिक शक्ति भार साथ चलने से ऐसा होता है।"
+  },
+  "Model comparisons and choosing the correct rule": {
+    "en": "Fleming’s left-hand rule uses three mutually perpendicular digits. The index finger shows the field, the middle finger the current and the thumb the force.",
+    "hi": "फ्लेमिंग के वामहस्त नियम में तीनों उँगलियाँ परस्पर लंबवत होती हैं। तर्जनी क्षेत्र, मध्यमा धारा और अँगूठा बल की दिशा दिखाता है।"
+  },
+  "Ecosystems: living and non-living partners": {
+    "en": "An ecosystem consists of living organisms interacting with one another and with their non-living surroundings.",
+    "hi": "जीवों और उनके निर्जीव परिवेश की परस्पर क्रियाओं से बने तंत्र को पारितंत्र कहते हैं।"
+  },
+  "Producers, consumers and decomposers": {
+    "en": "Decomposers are organisms such as bacteria and fungi that break down dead matter and return nutrients to the environment.",
+    "hi": "मृत पदार्थों को तोड़कर पोषक तत्व पर्यावरण में लौटाने वाले जीव अपघटक कहलाते हैं, जैसे कुछ जीवाणु और कवक।"
+  },
+  "Food chains, food webs and trophic levels": {
+    "en": "A food chain represents one feeding pathway.",
+    "hi": "खाद्य शृंखला (Food chain) भोजन संबंध का एक मार्ग दिखाती है।"
+  },
+  "Energy flow and the approximate 10% rule": {
+    "en": "The 10% rule estimates that about one-tenth of the energy at one trophic level reaches the next level.",
+    "hi": "दस प्रतिशत नियम के अनुसार किसी पोषी स्तर की ऊर्जा का लगभग दसवाँ हिस्सा अगले पोषी स्तर तक पहुँचती है।"
+  },
+  "Persistent pollutants and biomagnification": {
+    "en": "Biomagnification is the increase in concentration of certain persistent pollutants at successive trophic levels.",
+    "hi": "क्रमिक पोषी स्तरों पर कुछ स्थायी प्रदूषकों की सांद्रता बढ़ना जैव आवर्धन कहलाता है।"
+  },
+  "Ozone formation and its protective role": {
+    "en": "Ozone (O₃) is a form of oxygen with three atoms per molecule. Stratospheric ozone absorbs much of the Sun’s harmful ultraviolet radiation.",
+    "hi": "ओजोन (O₃) ऑक्सीजन का तीन परमाणुओं वाला रूप है। समतापमंडल की ओजोन सूर्य की हानिकारक पराबैंगनी किरणों का बड़ा भाग अवशोषित करती है।"
+  },
+  "Biodegradable and non-biodegradable materials": {
+    "en": "Biodegradable materials can be broken down through biological processes under suitable conditions.",
+    "hi": "जैव निम्नीकरणीय पदार्थ (Biodegradable materials) उपयुक्त परिस्थितियों में जैविक प्रक्रियाओं द्वारा टूट सकते हैं।"
+  },
+  "Waste management and connected environmental choices": {
+    "en": "The three Rs of waste management are reduce, reuse and recycle. Reducing consumption prevents waste at its source.",
+    "hi": "कचरा प्रबंधन के तीन सिद्धांत हैं खपत घटाना, पुनः उपयोग और पुनर्चक्रण। कम खपत से स्रोत पर ही कचरा घटता है।"
+  }
+}
