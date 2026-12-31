@@ -49,6 +49,36 @@ export type Chapter = {
 const path = (practice: boolean) => (practice ? "/practice" : "/learn");
 const url = (entry: Entry, practice = false) =>
   path(practice) + "?lesson=" + encodeURIComponent(entry.key);
+const subjectHindi: Record<string, string> = {
+  Science: "विज्ञान",
+  Maths: "गणित",
+  "Social Science": "सामाजिक विज्ञान",
+  English: "अंग्रेज़ी",
+  Art: "कला",
+  physics: "भौतिक विज्ञान",
+  chemistry: "रसायन विज्ञान",
+  biology: "जीव विज्ञान",
+};
+const branches = ["physics", "chemistry", "biology"];
+function matchesSubject(entry: Entry, subject: string) {
+  return (
+    !subject ||
+    entry.subject === subject ||
+    (entry.subject === "Science" && entry.unit === subject)
+  );
+}
+function activityLabel(entry: Entry, t: ReturnType<typeof useText>) {
+  switch (entry.subject) {
+    case "Maths":
+      return t("Interactive maths", "गणित गतिविधि");
+    case "English":
+      return t("Interactive reading", "पठन गतिविधि");
+    case "Art":
+      return t("Drawing activity", "चित्रकला गतिविधि");
+    default:
+      return t("Interactive visual", "दृश्य गतिविधि");
+  }
+}
 export function Library({ practice = false }: { practice?: boolean }) {
   const params = useSearchParams(),
     t = useText();
@@ -62,14 +92,27 @@ export function Library({ practice = false }: { practice?: boolean }) {
     search("");
   }, [params]);
   const lab = !practice && params.has("lab");
-  const source = catalog.filter((e) =>
-    lab ? e.models > 0 : !practice || e.questions,
-  );
+  const source = practice ? catalog.filter((e) => e.questions > 0) : catalog;
+  const gradesFor = (value: string) =>
+    Array.from(
+      new Set(
+        source.filter((e) => matchesSubject(e, value)).map((e) => e.grade),
+      ),
+    );
+  const grades = gradesFor(subject);
+  const subjects = Array.from(new Set(source.map((e) => e.subject)));
   const rows = source.filter(
     (e) =>
-      (!subject || e.subject === subject) &&
+      matchesSubject(e, subject) &&
       (!grade || String(e.grade) === grade) &&
-      [e.title.en, e.title.hi, e.subject, e.unit]
+      [
+        e.title.en,
+        e.title.hi,
+        e.subject,
+        e.unit,
+        subjectHindi[e.subject],
+        subjectHindi[e.unit],
+      ]
         .join(" ")
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
@@ -80,7 +123,9 @@ export function Library({ practice = false }: { practice?: boolean }) {
         key={entry.key}
         entry={entry}
         practice={practice && !!entry.questions}
-        tab={lab && entry.models ? "3D" : params.get("tab") || "Notes"}
+        tab={
+          lab ? (entry.models ? "3D" : "Visual") : params.get("tab") || "Notes"
+        }
       />
     );
   return (
@@ -88,7 +133,7 @@ export function Library({ practice = false }: { practice?: boolean }) {
       <div className="between">
         <h2>
           {lab
-            ? t("3D Lab · Choose a chapter", "3D लैब · अध्याय चुनें")
+            ? t("3D Lab & activities", "3D लैब और गतिविधियाँ")
             : practice
               ? t("Chapter practice", "अध्याय अभ्यास")
               : t("Explore lessons", "अध्याय चुनें")}
@@ -110,12 +155,29 @@ export function Library({ practice = false }: { practice?: boolean }) {
         <select
           aria-label="Subject"
           value={subject}
-          onChange={(e) => choose(e.target.value)}
+          onChange={(e) => {
+            const value = e.target.value;
+            choose(value);
+            if (grade && !gradesFor(value).includes(Number(grade))) select("");
+          }}
         >
           <option value="">{t("All subjects", "सभी विषय")}</option>
-          {Array.from(new Set(source.map((c) => c.subject))).map((x) => (
-            <option key={x}>{x}</option>
+          {subjects.map((x) => (
+            <option key={x} value={x}>
+              {t(x, subjectHindi[x])}
+            </option>
           ))}
+          {lab && (
+            <optgroup
+              label={t("Science · Classes 11–12", "विज्ञान · कक्षा 11–12")}
+            >
+              {branches.map((x) => (
+                <option key={x} value={x}>
+                  {t(x[0].toUpperCase() + x.slice(1), subjectHindi[x])}
+                </option>
+              ))}
+            </optgroup>
+          )}
         </select>
         <select
           aria-label="Class"
@@ -123,7 +185,7 @@ export function Library({ practice = false }: { practice?: boolean }) {
           onChange={(e) => select(e.target.value)}
         >
           <option value="">{t("All classes", "सभी कक्षाएँ")}</option>
-          {[9, 10, 11, 12].map((x) => (
+          {grades.map((x) => (
             <option value={x} key={x}>
               {t("Class", "कक्षा")} {x}
             </option>
@@ -152,8 +214,18 @@ export function Library({ practice = false }: { practice?: boolean }) {
             href={url(c, practice) + (lab ? "&lab=1" : "")}
           >
             <small>
-              {c.subject} · {t("Class", "कक्षा")} {c.grade} ·{" "}
-              {c.unit.replace("ten-", " ")}
+              {t(c.subject, subjectHindi[c.subject])} · {t("Class", "कक्षा")}{" "}
+              {c.grade}
+              {c.unit !== "science" && c.unit !== "math" && (
+                <>
+                  {" "}
+                  ·{" "}
+                  {t(
+                    c.unit[0].toUpperCase() + c.unit.slice(1),
+                    subjectHindi[c.unit],
+                  )}
+                </>
+              )}
             </small>
             <h3>{t(c.title)}</h3>
             <div className="more">
@@ -164,6 +236,8 @@ export function Library({ practice = false }: { practice?: boolean }) {
                   <Box size={16} />
                   {c.models} {t("scenes", "दृश्य")}
                 </>
+              ) : lab ? (
+                activityLabel(c, t)
               ) : (
                 t("Open notes", "नोट्स खोलें")
               )}{" "}
@@ -213,10 +287,12 @@ function Reader({
           "?subject=" +
           encodeURIComponent(e.subject) +
           "&grade=" +
-          e.grade
+          e.grade +
+          (tab === "3D" || tab === "Visual" ? "&lab=1" : "")
         }
       >
-        ← {e.subject} · {t("Class", "कक्षा")} {e.grade}
+        ← {t(e.subject, subjectHindi[e.subject])} · {t("Class", "कक्षा")}{" "}
+        {e.grade}
       </Link>
       <h2>{t(e.title)}</h2>
       <div className="row tabs">
