@@ -1,4 +1,5 @@
 "use client";
+import { Highlight } from "./highlight";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -270,7 +271,9 @@ function Reader({
               ))}
             </ol>
             <p>{t(ex.well)}</p>
-            <strong className="green">{t(ex.answer || ex.improve)}</strong>
+            {(ex.answer || ex.improve) && (
+              <Highlight>{t(ex.answer || ex.improve)}</Highlight>
+            )}
           </article>
         ))
       ) : e.grade === 10 && e.subject === "Science" ? (
@@ -287,7 +290,7 @@ function Reader({
                 <>
                   <details>
                     <summary>{t(rev.question)}</summary>
-                    <p>{t(rev.solution)}</p>
+                    <Highlight>{t(rev.solution)}</Highlight>
                   </details>
                   <p>{t(rev.takeaway)}</p>
                 </>
@@ -295,30 +298,7 @@ function Reader({
             </article>
           )}
           {data.notes.map((n, i) => (
-            <article className="panel" key={i}>
-              <h3>
-                {i + 1}. {t(n.title)}
-              </h3>
-              {n.body && <p>{t(n.body)}</p>}
-              {n.formula && <strong>{t(n.formula)}</strong>}
-              {n.paragraphs?.map((v, j) => (
-                <p key={j}>{t(v)}</p>
-              ))}
-              <ul>
-                {n.points?.map((v, j) => (
-                  <li key={j}>{t(v)}</li>
-                ))}
-              </ul>
-              {n.question && !n.answer && <strong>{t(n.question)}</strong>}
-              {(n.answer || n.inTextQuestion) && (
-                <details>
-                  <summary>
-                    {t(n.question || n.inTextQuestion?.question)}
-                  </summary>
-                  <p>{t(n.answer || n.inTextQuestion?.answer)}</p>
-                </details>
-              )}
-            </article>
+            <Topic key={i} note={n} index={i} chapter={data.id} />
           ))}
         </>
       )}
@@ -327,4 +307,79 @@ function Reader({
       </a>
     </div>
   );
+}
+
+// Keep paired concepts together in the straight-line motion lesson.
+const pairedTopics = new Set([
+  "Distance and displacement",
+  "Average speed and average velocity",
+  "Instantaneous velocity and slope",
+  "Acceleration and signs",
+  "Velocity-time and acceleration-time graphs",
+]);
+function Topic({
+  note: n,
+  index,
+  chapter,
+}: {
+  note: Note;
+  index: number;
+  chapter: string;
+}) {
+  const t = useText();
+  const paragraphs = [n.body, ...(n.paragraphs ?? [])]
+    .map((v) => t(v))
+    .filter(Boolean);
+  const first = paragraphs[0] || "";
+  const title = typeof n.title === "string" ? n.title : n.title.en;
+  const motion = chapter === "physics11-02";
+  const count = motion && pairedTopics.has(title) ? 2 : 1;
+  const ends = [
+    ...first.matchAll(/।|[!?](?=\s|$)|\.(?=\s+[A-Z0-9\u0900-\u097F]|$)/gu),
+  ];
+  const end = ends[count - 1]?.index;
+  const lead = end === undefined ? first : first.slice(0, end + 1);
+  const definition =
+    (motion && index < 5) ||
+    /\b(means that|is defined as|is the rate of|is the ratio of|is called)\b/i.test(
+      tEnglish(n.body ?? n.paragraphs?.[0]),
+    );
+  const answer = t(n.answer || n.inTextQuestion?.answer);
+  const question = t(n.question || n.inTextQuestion?.question);
+  const points = n.points
+    ?.map((v) => t(v))
+    .filter((v) => v !== answer && v !== lead);
+  return (
+    <article className="panel">
+      <h3>
+        {index + 1}. {t(n.title)}
+      </h3>
+      {lead && (
+        <Highlight
+          definition
+          label={
+            definition ? t("Definition", "परिभाषा") : t("Key point", "याद रखें")
+          }
+        >
+          {lead}
+        </Highlight>
+      )}
+      {[first.slice(lead.length).trimStart(), ...paragraphs.slice(1)].map(
+        (v, j) => (v ? <p key={j}>{v}</p> : null),
+      )}
+      {n.formula && <strong>{t(n.formula)}</strong>}
+      {points && points.length > 0 && (
+        <ul>
+          {points.map((v, j) => (
+            <li key={j}>{v}</li>
+          ))}
+        </ul>
+      )}
+      {question && <h4 className="noteQuestion">{question}</h4>}
+      {answer && <Highlight>{answer}</Highlight>}
+    </article>
+  );
+}
+function tEnglish(value?: Words) {
+  return typeof value === "string" ? value : (value?.en ?? "");
 }

@@ -1,3 +1,4 @@
+import { Highlight } from "../../highlight";
 import { useEffect, useRef } from "react";
 import { Printer, ArrowUp } from "lucide-react";
 import { useText, type Words } from "../../shell";
@@ -7,24 +8,6 @@ import glossary from "./definitions.json";
 import "./reader.css";
 
 const definitions: Record<string, Words> = glossary;
-function Highlight({
-  children,
-  definition = false,
-}: {
-  children: React.ReactNode;
-  definition?: boolean;
-}) {
-  const t = useText();
-  return (
-    <div className={definition ? "snDefinition" : "snAnswer"}>
-      <strong>
-        {definition ? t("Definition", "परिभाषा") : t("Answer", "उत्तर")}
-      </strong>
-      {children}
-    </div>
-  );
-}
-
 type ScienceChapter = Chapter & {
   summary: Words[];
   mistake: Words;
