@@ -10,6 +10,7 @@ import {
   BookOpen,
   Palette,
   Trophy,
+  Files,
   ArrowUpRight,
 } from "lucide-react";
 import catalog from "./catalog.json";
@@ -129,6 +130,21 @@ export default function Home() {
         </div>
         <Quiz mini items={items} title="Quick Quiz" id="quick" />
       </section>
+      <Link className="banner panel" href="/papers">
+        <Files size={28} />
+        <div>
+          <strong>
+            {t("UP Board papers · 2022–2026", "यूपी बोर्ड प्रश्नपत्र · 2022–2026")}
+          </strong>
+          <p>
+            {t(
+              "Class 10 & 12 papers, Vedantu and ALLEN study resources, and solved practice questions",
+              "कक्षा 10 और 12 के पेपर, Vedantu और ALLEN की सामग्री और हल सहित अभ्यास प्रश्न",
+            )}
+          </p>
+        </div>
+        <ArrowRight />
+      </Link>
       <div className="between">
         <h2>{t("Browse subjects", "विषय चुनें")}</h2>
         <Link className="more" href="/learn">

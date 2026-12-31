@@ -9,6 +9,7 @@ import {
   Search,
   ChartNoAxesColumn,
   Trophy,
+  Files,
   BookOpen,
   Zap,
   House,
@@ -108,6 +109,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     ["/learn", "Learn", "पढ़ें", BookOpen],
     ["/learn?lab=1&lesson=Science-9-science-matter", "3D Lab", "3D लैब", Box],
     ["/practice", "Practice", "अभ्यास", Zap],
+    ["/papers", "Papers", "पेपर", Files],
     ["/progress", "Progress", "प्रगति", ChartNoAxesColumn],
   ] as const;
   return (

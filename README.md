@@ -16,6 +16,7 @@ Open http://localhost:3000. Use the root folder containing `package.json` and `a
 - `/` has a five-question warm-up, subject shortcuts and a link to the first 3D scene.
 - `/learn` filters 224 lessons by class, subject and English or Hindi keywords. Select a lesson for notes, examples and interactive Science or Maths scenes.
 - `/practice` provides chapter MCQs with immediate feedback and a retry round for missed answers.
+- `/papers` lists selected UP Board exam sets for 2022–2026, with links to external scans, a local completion checklist, original bilingual revision quizzes and separate Vedantu and ALLEN study links. The PDF files require internet access.
 - `/talent` offers randomized 10- or 20-question rounds for Classes 6–12. Scores appear at the end. The source questions retain their original language. The practice key is unofficial.
 - `/progress` keeps the last 100 completed rounds in this browser. Clearing site data removes these results.
 - `/books/index.html` keeps the original offline books, saved scores, early years activities, art tools, timelines, printable material and extended exercises. These resources use the original JS engines. The new Next.js routes require a connection.
