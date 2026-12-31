@@ -1,10 +1,11 @@
 "use client";
+import { Activity } from "./activity";
 import { Highlight } from "./highlight";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Box, ArrowUpRight, ArrowRight } from "lucide-react";
-import { Words, useText } from "./shell";
+import { Words, useText, read, save } from "./shell";
 import { Quiz, Question } from "./quiz";
 import { LabView, MathView, Scene } from "./lab";
 import catalog from "./catalog.json";
@@ -28,6 +29,11 @@ export type Chapter = {
   goal: Words;
   quiz: Question[];
   notes: Note[];
+  written?: QA[];
+  shortAnswers?: QA[];
+  formulas?: { expression: string; meaning: Words; units: Words }[];
+  summary?: Words[];
+  mistake?: Words;
   scenes: Scene[];
   examples: (QA & {
     title?: Words;
@@ -48,14 +54,17 @@ export function Library({ practice = false }: { practice?: boolean }) {
     t = useText();
   const entry = catalog.find((c) => c.key === params.get("lesson"));
   const [subject, choose] = useState(params.get("subject") || ""),
-    [grade, select] = useState(""),
+    [grade, select] = useState(params.get("grade") || ""),
     [query, search] = useState("");
   useEffect(() => {
     choose(params.get("subject") || "");
-    select("");
+    select(params.get("grade") || "");
     search("");
   }, [params]);
-  const source = catalog.filter((e) => !practice || e.questions);
+  const lab = !practice && params.has("lab");
+  const source = catalog.filter((e) =>
+    lab ? e.models > 0 : !practice || e.questions,
+  );
   const rows = source.filter(
     (e) =>
       (!subject || e.subject === subject) &&
@@ -71,16 +80,18 @@ export function Library({ practice = false }: { practice?: boolean }) {
         key={entry.key}
         entry={entry}
         practice={practice && !!entry.questions}
-        lab={params.has("lab")}
+        tab={lab && entry.models ? "3D" : params.get("tab") || "Notes"}
       />
     );
   return (
     <section className="library">
       <div className="between">
         <h2>
-          {practice
-            ? t("Chapter practice", "अध्याय अभ्यास")
-            : t("Explore lessons", "अध्याय चुनें")}
+          {lab
+            ? t("3D Lab · Choose a chapter", "3D लैब · अध्याय चुनें")
+            : practice
+              ? t("Chapter practice", "अध्याय अभ्यास")
+              : t("Explore lessons", "अध्याय चुनें")}
         </h2>
         <Link className="more" href="/talent">
           {t("Classes 6–12 · Talent Hunt", "कक्षा 6–12 · टैलेंट हंट")}{" "}
@@ -135,7 +146,11 @@ export function Library({ practice = false }: { practice?: boolean }) {
       )}
       <div className="chapters">
         {rows.map((c) => (
-          <Link className="panel" key={c.key} href={url(c, practice)}>
+          <Link
+            className="panel"
+            key={c.key}
+            href={url(c, practice) + (lab ? "&lab=1" : "")}
+          >
             <small>
               {c.subject} · {t("Class", "कक्षा")} {c.grade} ·{" "}
               {c.unit.replace("ten-", " ")}
@@ -163,15 +178,14 @@ export function Library({ practice = false }: { practice?: boolean }) {
 function Reader({
   entry: e,
   practice,
-  lab,
+  tab,
 }: {
   entry: Entry;
   practice: boolean;
-  lab: boolean;
+  tab: string;
 }) {
   const [data, set] = useState<Chapter>(),
-    [error, fail] = useState(false),
-    [tab, open] = useState(lab && e.models ? "3D" : "Notes");
+    [error, fail] = useState(false);
   const t = useText();
   useEffect(() => {
     const controller = new AbortController();
@@ -194,36 +208,46 @@ function Reader({
     <div className="narrow">
       <Link
         className="more"
-        href={path(practice) + "?subject=" + encodeURIComponent(e.subject)}
+        href={
+          path(practice) +
+          "?subject=" +
+          encodeURIComponent(e.subject) +
+          "&grade=" +
+          e.grade
+        }
       >
         ← {e.subject} · {t("Class", "कक्षा")} {e.grade}
       </Link>
       <h2>{t(e.title)}</h2>
       <div className="row tabs">
-        {!practice &&
-          [
-            ["Notes", "नोट्स"],
-            ["Examples", "उदाहरण"],
-            ...(e.models
-              ? [["3D", "3D"]]
-              : e.subject === "Maths"
-                ? [["Visual", "दृश्य"]]
-                : []),
-          ].map(([name, hi]) => (
-            <button
+        {[
+          ["Notes", "नोट्स"],
+          ["Examples", "उदाहरण"],
+          ...(e.models ? [["3D", "3D"]] : [["Visual", "दृश्य"]]),
+          ...(e.subject === "English" ? [["Writing", "लेखन"]] : []),
+          ...(e.questions ? [["Practice", "अभ्यास"]] : []),
+        ].map(([name, hi]) => {
+          const active = practice ? name === "Practice" : name === tab;
+          const suffix =
+            name === "3D"
+              ? "&lab=1"
+              : ["Notes", "Practice"].includes(name)
+                ? ""
+                : "&tab=" + name;
+          return (
+            <Link
+              className={"button" + (active ? " selected" : "")}
               key={name}
-              className={name === tab ? "selected" : ""}
-              onClick={() => open(name)}
+              href={url(e, name === "Practice") + suffix}
+              scroll={false}
+              aria-current={active ? "page" : undefined}
             >
               {t(name, hi)}
-            </button>
-          ))}
-        {e.questions > 0 && (
-          <Link className="button" href={url(e, !practice)}>
-            {practice ? t("Read notes", "नोट्स पढ़ें") : t("Practice", "अभ्यास")} →
-          </Link>
-        )}
+            </Link>
+          );
+        })}
       </div>
+      {!practice && data && <ChapterTools entry={e} tab={tab} />}
       {error ? (
         <p>
           {t(
@@ -235,11 +259,14 @@ function Reader({
         <p>Loading…</p>
       ) : practice ? (
         <Quiz items={data.quiz} title={t(e.title)} id={e.key} />
-      ) : tab === "Visual" ? (
+      ) : (tab === "Writing" && e.subject === "English") ||
+        (tab === "Visual" && !e.models && e.subject !== "Maths") ? (
+        <Activity chapter={data} writing={tab === "Writing"} />
+      ) : tab === "Visual" && e.subject === "Maths" ? (
         <section className="panel lab">
           <MathView chapter={data} />
         </section>
-      ) : tab === "3D" ? (
+      ) : tab === "3D" && e.models ? (
         <section className="panel lab">
           <LabView scenes={data.scenes} />
         </section>
@@ -300,11 +327,9 @@ function Reader({
           {data.notes.map((n, i) => (
             <Topic key={i} note={n} index={i} chapter={data.id} />
           ))}
+          <Revision chapter={data} />
         </>
       )}
-      <a className="more" href={e.book}>
-        {t("Open full interactive book", "पूरी इंटरएक्टिव पुस्तक खोलें")} ↗
-      </a>
     </div>
   );
 }
@@ -382,4 +407,123 @@ function Topic({
 }
 function tEnglish(value?: Words) {
   return typeof value === "string" ? value : (value?.en ?? "");
+}
+
+const oldStores: Record<string, string> = {
+  Science: "vigyan-darshan-v3",
+  Maths: "ganit-darshan-v1",
+  English: "angrezi-darshan-v1",
+  Art: "kala-darshan-v1",
+  "Social Science": "samajik-darshan-v1",
+};
+function ChapterTools({ entry: e, tab }: { entry: Entry; tab: string }) {
+  const t = useText();
+  const router = useRouter();
+  const [done, mark] = useState(false);
+  const [score, setScore] = useState("");
+  const key = "vd-complete-" + e.key;
+  useEffect(() => {
+    const old = read<{
+      progress?: string[];
+      complete?: Record<string, boolean>;
+      scores?: Record<string, number>;
+      scoreTotals?: Record<string, number>;
+    }>(oldStores[e.subject], {});
+    const id =
+      e.grade === 9 || e.file.includes("/learn/") ? e.id : e.grade + ":" + e.id;
+    mark(read(key, old.progress?.includes(id) ?? old.complete?.[id] ?? false));
+    const best = old.scores?.[id];
+    if (typeof best === "number")
+      setScore(best + "/" + (old.scoreTotals?.[id] ?? e.questions));
+  }, [e, key]);
+  const others = catalog.filter(
+    (row) => row.subject === e.subject && row.grade === e.grade,
+  );
+  return (
+    <div className="chapterTools">
+      <select
+        aria-label={t("Change chapter", "अध्याय बदलें")}
+        value={e.key}
+        onChange={(event) => {
+          const next = others.find((x) => x.key === event.target.value);
+          if (next)
+            router.push(
+              url(next) +
+                (tab === "3D" && next.models
+                  ? "&lab=1"
+                  : tab !== "Notes"
+                    ? "&tab=" + encodeURIComponent(tab)
+                    : ""),
+            );
+        }}
+      >
+        {others.map((row) => (
+          <option key={row.key} value={row.key}>
+            {t(row.title)}
+          </option>
+        ))}
+      </select>
+      <label>
+        <input
+          type="checkbox"
+          checked={done}
+          onChange={(event) => {
+            mark(event.target.checked);
+            save(key, event.target.checked);
+          }}
+        />{" "}
+        {t("Chapter complete", "अध्याय पूरा")}
+      </label>
+      {score && (
+        <small>
+          {t("Earlier best", "पुराना सर्वश्रेष्ठ")} · {score}
+        </small>
+      )}
+      {tab === "Notes" && !(e.grade === 10 && e.subject === "Science") && (
+        <button onClick={() => window.print()}>
+          {t("Print / Save PDF", "प्रिंट / PDF")}
+        </button>
+      )}
+    </div>
+  );
+}
+function Revision({ chapter: c }: { chapter: Chapter }) {
+  const t = useText();
+  const questions = c.written ?? c.shortAnswers ?? [];
+  return (
+    <>
+      {(!!c.summary?.length || !!c.formulas?.length || c.mistake) && (
+        <article className="panel">
+          <h3>{t("Chapter recap", "अध्याय का सार")}</h3>
+          <ul>
+            {c.summary?.map((s, i) => (
+              <li key={i}>{t(s)}</li>
+            ))}
+          </ul>
+          {c.formulas?.map((f, i) => (
+            <p key={i}>
+              <b>{f.expression}</b> · {t(f.meaning)} <small>{t(f.units)}</small>
+            </p>
+          ))}
+          {c.mistake && (
+            <p>
+              <b>{t("Watch out", "ध्यान दें")} · </b>
+              {t(c.mistake)}
+            </p>
+          )}
+        </article>
+      )}
+      {!!questions.length && (
+        <article className="panel">
+          <h3>{t("Written practice", "लिखित अभ्यास")}</h3>
+          {questions.map((q, i) => (
+            <details key={i}>
+              <summary>{t(q.question)}</summary>
+              <Highlight>{t(q.answer)}</Highlight>
+            </details>
+          ))}
+        </article>
+      )}
+    </>
+  );
 }

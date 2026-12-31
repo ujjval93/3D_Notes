@@ -12,8 +12,8 @@ export default function Progress() {
       <h2>{t("Your progress", "आपकी प्रगति")}</h2>
       <p>
         {t(
-          "Last 100 rounds on this device. Previous book scores remain in the original books.",
-          "इस उपकरण पर पिछले 100 क्विज़। पुराने अंक मूल पुस्तकों में हैं।",
+          "Last 100 rounds on this device. Earlier book scores appear in each lesson.",
+          "इस उपकरण पर पिछले 100 क्विज़। पुराने अंक संबंधित अध्याय में देखें।",
         )}
       </p>
       {rows.length === 0 ? (

@@ -1,6 +1,14 @@
 export default {
   devIndicators: false,
   experimental: { cpus: 2 },
+  async rewrites() {
+    return [
+      {
+        source: "/learn/data/map-base.json",
+        destination: "/books/learn/data/map-base.json",
+      },
+    ];
+  },
   async redirects() {
     return [
       { source: "/talent.html", destination: "/talent", permanent: false },

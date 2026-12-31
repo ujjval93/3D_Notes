@@ -19,7 +19,7 @@ Open http://localhost:3000. Use the root folder containing `package.json` and `a
 - `/papers` lists selected UP Board exam sets for 2022–2026, with links to external scans, a local completion checklist, original bilingual revision quizzes and separate Vedantu and ALLEN study links. The PDF files require internet access.
 - `/talent` offers randomized 10- or 20-question rounds for Classes 6–12. Scores appear at the end. The source questions retain their original language. The practice key is unofficial.
 - `/progress` keeps the last 100 completed rounds in this browser. Clearing site data removes these results.
-- `/books/index.html` keeps the original offline books, saved scores, early years activities, art tools, timelines, printable material and extended exercises. These resources use the original JS engines. The new Next.js routes require a connection.
+- Old chapter bookmarks such as `/books/science.html#matter` open the corresponding Next.js lesson. The standalone offline edition remains in `dist/`. Early years activities still use their dedicated reader.
 
 ## Production and content
 

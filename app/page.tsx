@@ -119,10 +119,7 @@ export default function Home() {
             <Link className="primary" href="/practice">
               {t("Start practice", "अभ्यास करें")} <ArrowRight size={19} />
             </Link>
-            <Link
-              className="button"
-              href={"/learn?lab=1&lesson=" + catalog[0].key}
-            >
+            <Link className="button" href="/learn?lab=1">
               <Box size={19} />
               {t("Explore 3D", "3D देखें")}
             </Link>

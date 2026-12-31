@@ -9,7 +9,17 @@ type Control = {
   initial: number;
   unit: string;
 };
+type Check = {
+  question: Words;
+  options: Words[];
+  correct: number;
+  reason: Words;
+};
 export type Scene = {
+  prediction?: Check;
+  quick?: Check;
+  realLife?: Words;
+  missions?: { label: Words }[];
   id: string;
   kind: string;
   title: Words;
@@ -114,8 +124,8 @@ function Model({ scene: s }: { scene: Scene }) {
       {status === "error" && (
         <p role="alert">
           {t(
-            "Could not load this model. Try the original book below.",
-            "मॉडल नहीं खुला। नीचे मूल पुस्तक खोलें।",
+            "Could not load this model. Refresh to retry.",
+            "मॉडल नहीं खुला। पेज फिर से लोड करें।",
           )}
         </p>
       )}
@@ -186,7 +196,26 @@ function Model({ scene: s }: { scene: Scene }) {
           </select>
         </label>
       ))}
+      <h3>{t("What to look for", "क्या देखना है")}</h3>
       <p>{t(s.observe)}</p>
+      {s.realLife && (
+        <p>
+          <b>{t("Everyday example", "रोज़मर्रा का उदाहरण")} · </b>
+          {t(s.realLife)}
+        </p>
+      )}
+      {!!s.missions?.length && (
+        <>
+          <h3>{t("Try it", "खुद करके देखें")}</h3>
+          <ul>
+            {s.missions.map((m, i) => (
+              <li key={i}>{t(m.label)}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {s.prediction?.question && <SceneCheck item={s.prediction} />}
+      {s.quick?.question && <SceneCheck item={s.quick} />}
       <small>{t(s.modelNote)}</small>
     </>
   );
@@ -272,8 +301,8 @@ export function MathView({ chapter }: { chapter: MathChapter }) {
       {error && (
         <p role="alert">
           {t(
-            "Open the full book below to view this activity.",
-            "यह गतिविधि मूल पुस्तक में खोलें।",
+            "Could not load this activity. Refresh to retry.",
+            "गतिविधि नहीं खुली। पेज फिर से लोड करें।",
           )}
         </p>
       )}
@@ -289,5 +318,35 @@ export function MathView({ chapter }: { chapter: MathChapter }) {
       </div>
       <p>{t(scene.observe)}</p>
     </>
+  );
+}
+
+function SceneCheck({ item }: { item: Check }) {
+  const [pick, choose] = useState<number>();
+  const t = useText();
+  return (
+    <div className="sceneCheck">
+      <h4>{t(item.question)}</h4>
+      {item.options.map((option, i) => (
+        <button
+          key={i}
+          aria-pressed={pick === i}
+          className={pick === i ? "selected" : ""}
+          onClick={() => choose(i)}
+        >
+          {t(option)}
+        </button>
+      ))}
+      {pick !== undefined && (
+        <p role="status">
+          <b>
+            {pick === item.correct
+              ? t("Correct", "सही")
+              : t("Try again", "फिर प्रयास करें")}
+          </b>{" "}
+          · {t(item.reason)}
+        </p>
+      )}
+    </div>
   );
 }

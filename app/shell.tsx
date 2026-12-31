@@ -107,7 +107,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const nav = [
     ["/", "Home", "होम", House],
     ["/learn", "Learn", "पढ़ें", BookOpen],
-    ["/learn?lab=1&lesson=Science-9-science-matter", "3D Lab", "3D लैब", Box],
+    ["/learn?lab=1", "3D Lab", "3D लैब", Box],
     ["/practice", "Practice", "अभ्यास", Zap],
     ["/papers", "Papers", "पेपर", Files],
     ["/progress", "Progress", "प्रगति", ChartNoAxesColumn],
@@ -201,12 +201,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <main className="wrap">{children}</main>
         <footer className="wrap">
           Vigyan Darshan · 3D Notes{" "}
-          <a href="/books/index.html">
-            {lang === "en"
-              ? "Original books & offline access"
-              : "मूल पुस्तकें और ऑफ़लाइन सुविधा"}{" "}
-            ↗
-          </a>
+          <Link href="/learn">
+            {lang === "en" ? "All lessons" : "सभी अध्याय"}
+          </Link>
         </footer>
       </div>
     </Language.Provider>
