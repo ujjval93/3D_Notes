@@ -7,6 +7,8 @@ import { Words, useText } from "./shell";
 import { Quiz, Question } from "./quiz";
 import { LabView, MathView, Scene } from "./lab";
 import catalog from "./catalog.json";
+import dynamic from "next/dynamic";
+const ScienceReader = dynamic(() => import("./learn/science/reader"));
 type Entry = (typeof catalog)[number];
 type QA = { question: Words; answer: Words };
 type Note = {
@@ -19,7 +21,7 @@ type Note = {
   answer?: Words;
   inTextQuestion?: QA;
 };
-type Chapter = {
+export type Chapter = {
   engine: string;
   id: string;
   goal: Words;
@@ -29,6 +31,9 @@ type Chapter = {
   examples: (QA & {
     title?: Words;
     steps?: Words[];
+    given?: Words;
+    find?: Words;
+    formula?: Words;
     well?: Words;
     improve?: Words;
   })[];
@@ -243,6 +248,22 @@ function Reader({
             <h3>
               {i + 1}. {t(ex.question || ex.title)}
             </h3>
+            {e.grade === 10 && e.subject === "Science" && (
+              <>
+                <p>
+                  <b>{t("Given", "दिया है")} · </b>
+                  {t(ex.given)}
+                </p>
+                <p>
+                  <b>{t("Find", "ज्ञात करें")} · </b>
+                  {t(ex.find)}
+                </p>
+                <p>
+                  <b>{t("Principle", "सिद्धांत")} · </b>
+                  {t(ex.formula)}
+                </p>
+              </>
+            )}
             <ol>
               {ex.steps?.map((s, j) => (
                 <li key={j}>{t(s)}</li>
@@ -252,6 +273,8 @@ function Reader({
             <strong className="green">{t(ex.answer || ex.improve)}</strong>
           </article>
         ))
+      ) : e.grade === 10 && e.subject === "Science" ? (
+        <ScienceReader data={data} />
       ) : (
         <>
           <p>{t(data.goal)}</p>

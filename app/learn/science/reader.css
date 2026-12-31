@@ -1,0 +1,177 @@
+.scienceNotes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  line-height: 1.7;
+}
+.scienceNotes [id] {
+  scroll-margin-top: 105px;
+}
+.snTools,
+.snBack,
+.snTools button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.snTools {
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.snTools select {
+  min-width: 0;
+  flex: 1 1 190px;
+}
+.snBack {
+  justify-self: center;
+}
+.scienceNotes h3,
+.scienceNotes caption {
+  font-weight: 700;
+  font-size: 1.16rem;
+  line-height: 1.5;
+  text-align: left;
+  margin: 20px 0 12px;
+}
+.scienceNotes h3:first-child {
+  margin-top: 0;
+}
+.scienceNotes h3 span,
+.scienceNotes li::marker,
+.snFormula b {
+  color: var(--accent);
+}
+.scienceNotes ul,
+.scienceNotes ol {
+  padding-left: 22px;
+}
+.scienceNotes li + li {
+  margin-top: 8px;
+}
+.scienceNotes .snFlow {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  gap: 23px;
+}
+.snFlow li {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: var(--warm);
+  text-align: center;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  padding: 13px 7px;
+  font-weight: 600;
+}
+.scienceNotes .snFlow li {
+  margin: 0;
+}
+.snFlow li + li:before {
+  content: "→";
+  position: absolute;
+  left: -19px;
+  color: var(--accent);
+}
+.scienceNotes table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.93rem;
+}
+.scienceNotes th,
+.scienceNotes td {
+  padding: 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.scienceNotes thead {
+  background: var(--raised);
+}
+.scienceNotes aside {
+  background: var(--warm);
+  border-left: 3px solid var(--accent);
+  padding: 14px;
+}
+.snFormula,
+.scienceNotes details {
+  border-top: 1px solid var(--line);
+  padding: 14px 0 2px;
+  margin: 12px 0;
+}
+.snFormula small {
+  color: var(--muted);
+}
+@media (max-width: 620px) {
+  .snTools select {
+    flex-basis: 100%;
+    width: 100%;
+  }
+  .snTools button {
+    flex: auto;
+    font-size: 0.82rem;
+    padding: 8px;
+    justify-content: center;
+  }
+  .scienceNotes .snFlow {
+    flex-direction: column;
+  }
+  .snFlow li + li:before {
+    content: "↓";
+    left: 49%;
+    top: -24px;
+  }
+  .scienceNotes table {
+    font-size: 0.82rem;
+    table-layout: fixed;
+  }
+  .scienceNotes th,
+  .scienceNotes td {
+    padding: 6px;
+  }
+  .scienceNotes th:first-child {
+    width: 25%;
+  }
+  .scienceNotes .panel {
+    padding: 16px;
+  }
+}
+@media print {
+  body:has(.scienceNotes),
+  .site:has(.scienceNotes),
+  .scienceNotes .panel {
+    background: white !important;
+    color: black !important;
+    --accent: #944207;
+    --text: #111;
+    --muted: #333;
+    --green: #075545;
+    --line: #bbb;
+    --paper: white;
+    --raised: #eee;
+  }
+  .site:has(.scienceNotes)
+    :is(header, footer, .tabs, .snTools, .snBack, .more) {
+    display: none !important;
+  }
+  .site:has(.scienceNotes) :is(.wrap, .narrow, .scienceNotes, .panel) {
+    display: block;
+    max-width: none;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    border: 0;
+  }
+  .scienceNotes .panel {
+    margin-top: 16pt !important;
+    font-size: 10.5pt;
+  }
+  .scienceNotes :is(.snFlow, details, tr, .snFormula, li, aside) {
+    break-inside: avoid;
+  }
+  .scienceNotes :is(h3, caption, summary) {
+    break-after: avoid;
+  }
+}
