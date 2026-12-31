@@ -87,3 +87,15 @@ html[data-theme=dark]:has(.hubMain),html[data-theme=dark]:has(#chapterApp){
  .hubHeader .brand .hi{font-size:.8rem}
  .hubIntro h1{font-size:clamp(24px,6.6vw,32px)}
 }
+.huntLink{display:flex;align-items:center;gap:16px;padding:16px 22px;border:1px solid var(--line);background:var(--card);border-radius:18px;margin-top:20px;text-decoration:none;color:var(--ink)}
+.huntLink:hover{border-color:var(--accent)}
+.huntLink>span{background:#fff0c9;color:#9c5c05;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;font-size:1.5rem;flex-shrink:0}
+.huntLink b{margin-left:auto;color:var(--accent);font-size:.86rem}
+.huntLink small{display:block;color:var(--muted)}
+[data-language=bi] .huntLink .hi:before{content:' · '}
+@media(max-width:680px){
+ .huntLink{padding:14px;gap:10px;flex-wrap:wrap}
+ .huntLink>span{display:none}
+ .huntLink small span{display:block}
+ [data-language=bi] .huntLink small .hi:before{content:''}
+}
