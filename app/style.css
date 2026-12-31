@@ -5,7 +5,7 @@
   font-display: swap;
 }
 @font-face {
-  font-family: Hindi;
+  font-family: "Noto Sans Devanagari";
   src: url("/books/fonts/noto-devanagari.woff2");
   font-display: swap;
   unicode-range: U+0900-097F;
@@ -18,7 +18,7 @@ body {
   background: #0b0d11;
   font:
     16px/1.55 Inter,
-    Hindi,
+    "Noto Sans Devanagari",
     sans-serif;
 }
 .site {
@@ -752,7 +752,7 @@ input[type="range"] {
   white-space: pre-line;
 }
 .mathCanvas text {
-  font-family: Inter, "Hindi", sans-serif;
+  font-family: Inter, "Noto Sans Devanagari", sans-serif;
   fill: #dfebdd;
   font-size: 12px;
 }
@@ -796,7 +796,7 @@ input[type="range"] {
   stroke-width: 4;
 }
 .mathCanvas text {
-  font-family: Inter, "Hindi", sans-serif;
+  font-family: Inter, "Noto Sans Devanagari", sans-serif;
 }
 .mathCanvas text.tileText {
   fill: #102e27;
