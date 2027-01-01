@@ -18,10 +18,16 @@ import {
   Landmark,
   Orbit,
   ClipboardList,
-  RotateCcw,
 } from "lucide-react";
 import bank from "./counts.json";
 import { makePaper } from "./paper";
+import grade6 from "./generated/6.json";
+import grade7 from "./generated/7.json";
+import grade8 from "./generated/8.json";
+import grade9 from "./generated/9.json";
+import grade10 from "./generated/10.json";
+import grade11 from "./generated/11.json";
+import grade12 from "./generated/12.json";
 import "./talent.css";
 
 const subjects = {
@@ -40,6 +46,17 @@ const subjects = {
 type Subject = keyof typeof subjects;
 type Grade = keyof typeof bank;
 type Item = Question & { subject: Subject; family?: string };
+// Load the banks with the Talent page. Starting a paper must work even
+// when the browser cannot request another chunk after hydration.
+const questions: Record<Grade, Item[]> = {
+  "6": grade6 as Item[],
+  "7": grade7 as Item[],
+  "8": grade8 as Item[],
+  "9": grade9 as Item[],
+  "10": grade10 as Item[],
+  "11": grade11 as Item[],
+  "12": grade12 as Item[],
+};
 const sizes = [5, 10, 20, 30, 50];
 const total = Object.values(bank).reduce((sum, g) => sum + g.total, 0);
 export default function Talent() {
@@ -49,9 +66,7 @@ export default function Talent() {
   const [length, setLength] = useState(10),
     [items, setItems] = useState<Item[]>([]),
     [best, setBest] = useState(-1);
-  const [loading, load] = useState(false),
-    [error, fail] = useState(false),
-    [finished, finish] = useState(false);
+  const [finished, finish] = useState(false);
   const counts: Partial<Record<Subject, number>> = {
     Mixed: bank[grade].total,
     ...bank[grade].counts,
@@ -66,22 +81,10 @@ export default function Talent() {
   useEffect(() => {
     setBest(read(id + "-" + size, -1));
   }, [id, size, items]);
-  async function begin() {
-    load(true);
-    fail(false);
-    try {
-      // The selected grade travels with this build, even if public/books is stale.
-      const { default: questions } = await import(`./generated/${grade}.json`);
-      if (!Array.isArray(questions)) throw Error("Invalid question bank");
-      setItems(makePaper(questions as Item[], subject, size));
-      finish(false);
-      window.scrollTo(0, 0);
-    } catch (cause) {
-      console.error("Talent Hunt could not start", grade, subject, cause);
-      fail(true);
-    } finally {
-      load(false);
-    }
+  function begin() {
+    setItems(makePaper(questions[grade], subject, size));
+    finish(false);
+    window.scrollTo(0, 0);
   }
   if (items.length)
     return (
@@ -132,7 +135,7 @@ export default function Talent() {
           </p>
         </div>
       </div>
-      <fieldset disabled={loading}>
+      <fieldset>
         <div className="huntMain">
           <div className="huntSetup">
             <h2>{t("Choose your class", "कक्षा चुनें")}</h2>
@@ -144,7 +147,6 @@ export default function Talent() {
                   onClick={() => {
                     setGrade(g);
                     setSubject("Mixed");
-                    fail(false);
                   }}
                 >
                   {g}
@@ -221,21 +223,9 @@ export default function Talent() {
                 "हर सही उत्तर का एक अंक। पेपर पूरा करने के बाद हर प्रश्न का हल देखें।",
               )}
             </p>
-            {error && (
-              <p role="alert">
-                {t(
-                  "Could not load the paper. Refresh the page and try again.",
-                  "पेपर लोड नहीं हुआ। पेज रिफ्रेश करके फिर कोशिश करें।",
-                )}
-              </p>
-            )}
-            <button className="primary" onClick={begin}>
-              {loading
-                ? t("Preparing…", "तैयार हो रहा है…")
-                : error
-                  ? t("Retry", "फिर कोशिश करें")
-                  : t("Start paper", "पेपर शुरू करें")}
-              {error ? <RotateCcw size={18} /> : <ArrowRight size={18} />}
+            <button type="button" className="primary" onClick={begin}>
+              {t("Start paper", "पेपर शुरू करें")}
+              <ArrowRight size={18} />
             </button>
             <small>
               {t(
