@@ -73,26 +73,48 @@ for entry in read("app/catalog.json"):
         q=dict(question=dict(en="A dentist needs a larger upright image of a tooth. A driver wants a wide view behind the car. Which mirror suits each task?",hi="दंत चिकित्सक को दाँत का बड़ा और सीधा प्रतिबिंब चाहिए। चालक को पीछे का अधिक क्षेत्र देखना है। दोनों के लिए कौन से दर्पण सही हैं?"),answer=dict(en="A concave mirror magnifies a tooth placed between its pole and focus. A convex mirror gives the driver smaller upright images over a wider field of view.",hi="अवतल दर्पण के ध्रुव और फोकस के बीच रखा दाँत सीधा और बड़ा दिखता है। उत्तल दर्पण छोटे और सीधे प्रतिबिंब बनाकर चालक को अधिक क्षेत्र दिखाता है।"))
     add(grade,subject,c['title'],content+qa(q))
 
-css="""
-@font-face{font-family:inter;src:url(data:font/woff2;base64,INTERDATA);font-weight:100 900}
+# Use the same local, OFL-licensed handwriting for Latin and Devanagari.
+css=""
+for weight in [400,700]:
+    for script in ["latin","devanagari"]:
+        file=Path(f"public/handwriting/kalam-{script}-{weight}-normal.woff2")
+        data=base64.b64encode(file.read_bytes()).decode()
+        ranges="unicode-range:U+0900-097F,U+200C-200D,U+20B9;" if script=="devanagari" else ""
+        css+=f"@font-face{{font-family:Kalam;src:url(data:font/woff2;base64,{data});font-weight:{weight};{ranges}}}"
+css+="""
+@font-face{font-family:math;src:url(data:font/woff2;base64,INTERDATA)}
 @font-face{font-family:hindi;src:url(data:font/woff2;base64,HINDIDATA);unicode-range:U+0900-097F}
 @page{size:A4;margin:0}
-*{box-sizing:border-box}body{font:16px/1.48 inter,hindi,sans-serif;color:#18293b;margin:0}
-article{width:210mm;height:296.7mm;padding:12mm 14mm;break-after:page;position:relative;border-top:7px solid #b53c24}
+*{box-sizing:border-box}
+body{margin:0;color:#173e92;font-family:Kalam,math,hindi,sans-serif}
+article{width:210mm;height:296.7mm;break-after:page;position:relative;background:#fffef9;padding-top:1px}
 article:last-child{break-after:auto}
-header,footer{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:14px}
-header strong{font-size:21px}header span{color:#bc4326}
-header em{font-style:normal;border-radius:20px;background:#faeae4;color:#a13521;padding:7px 15px}
-footer{position:absolute;bottom:10mm;left:14mm;right:14mm;padding-top:10px;border-top:1px solid #d4dde3;color:#475b70;font-size:12px}
-main{padding-top:1.4em;font-size:19px}
-h1{font-size:1.65em;line-height:1.28;margin:0 0 .8em}h1 div[lang=en]{font-size:.72em;color:#4d6177;margin-top:5px}
-section{padding:.72em .95em;background:#f1f5f8;border-radius:12px;margin:.67em 0;break-inside:avoid}
-b{display:block;font-weight:750;color:#385674;font-size:.84em;margin-bottom:.32em}
-div[lang=en]{color:#3f5265;font-size:.94em;margin-top:.22em}
-.key{background:#fff3cd}.key b{color:#885114}.question{background:#f8ede7}.question b{color:#9b3b27}
-.answer{background:#e1f5ec}.answer b{color:#086046}
-ol{padding:0 0 0 1.6em;margin:.9em 0}li{padding-left:.2em;margin:.43em 0}li::marker{color:#af3b23;font-weight:bold}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:.45em}.cards>div{padding:.45em;background:#fff5d9;text-align:center;border-radius:12px}.cards strong{display:block;font-size:1.32em;color:#a23c26}
+article:after{content:"";position:absolute;top:0;bottom:0;left:16mm;width:3px;border-inline:1px solid #edacac}
+header,footer{display:flex;align-items:center;justify-content:space-between;color:#87524e;font-size:18px;padding:0 11mm 0 21mm}
+header{height:18mm;border-bottom:2px solid #e9a1a1}
+header strong{color:#243566;font-size:22px}
+header span,header em{color:#af2e38}
+header em{font-style:normal;font-weight:700}
+footer{position:absolute;bottom:0;width:100%;height:14mm;border-top:1px solid #d99a9a;font-size:16px}
+main{--rule:1.48em;font-size:23px;line-height:var(--rule);padding:0 10mm 0 21mm;position:relative;overflow-wrap:anywhere}
+.rules{position:absolute;left:0;top:18mm;width:100%;height:263mm;overflow:hidden}.rules i{display:block;border-bottom:1px solid #cddfec}
+main>*{position:relative}
+h1{font-size:1em;margin:0;padding-top:calc(var(--rule)*.5);padding-bottom:calc(var(--rule)*.5);line-height:1.48em;color:#a32735}
+h1 div[lang=hi]{font-size:1.25em;line-height:1.184em}
+h1 div[lang=en]{font-size:1.12em;line-height:1.32143em;color:#152d6c;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+section{margin:0;padding:0 0 var(--rule)}
+section:last-child{padding:0}
+b{display:inline;color:#a02732;padding:0 .28em;background:linear-gradient(177deg,transparent 17%,#ffec89 18% 78%,transparent 79%);box-decoration-break:clone}
+div[lang=en]{color:#254a95}
+.question b{background:linear-gradient(177deg,transparent 17%,#ffcfbf 18% 78%,transparent 79%)}
+.answer b{color:#085b4e;background:linear-gradient(177deg,transparent 17%,#baf0cf 18% 78%,transparent 79%)}
+.answer div{color:#095a51}
+ol{margin:0;padding:0 0 var(--rule) 1.3em}
+li{padding-left:.15em}
+li::marker{color:#b5303c;font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 .55em}
+.cards>div{padding:.16em;background:#fffbed;text-align:center;border:1px dashed #c39e66;border-radius:9px}
+.cards strong{display:block;font-size:1.2em;color:#a02b36}
 """
 css=css.replace("INTERDATA",font("inter")).replace("HINDIDATA",font("noto-devanagari"))
 index=[]
@@ -106,14 +128,26 @@ with sync_playwright() as p:
         pages=[]
         for number,(meta,content) in enumerate(items,1):
             sub=meta["subject"]
-            pages.append(f"""<article><header><strong>Vigyan<span>Darshan</span></strong><em>{name} &nbsp; / &nbsp; {h(sub)}</em></header>
+            pages.append(f"""<article><div class="rules"></div><header><strong>Vigyan<span>Darshan</span></strong><em>{name} &nbsp; / &nbsp; {h(sub)}</em></header>
             <main><h1>{pair(meta['title'])}</h1>{content}</main>
-            <footer>REVISION NOTES &nbsp; / &nbsp; पुनरावृत्ति <span>{name} &nbsp; · &nbsp; {number:02} / {len(items):02}</span></footer></article>""")
+            <footer>Revision Notes &nbsp; / &nbsp; पुनरावृत्ति <span>{name} &nbsp; · &nbsp; {number:02} / {len(items):02}</span></footer></article>""")
         page.set_content('<!doctype html><meta charset="utf-8"><style>'+css+'</style>'+''.join(pages))
-        sizes=page.evaluate("""async()=>{await document.fonts.ready; return Array.from(document.querySelectorAll('main'),m=>{
-          let size=20;const limit=m.nextElementSibling.offsetTop-12;
+        sizes=page.evaluate("""async()=>{await document.fonts.ready;
+          if(!document.fonts.check("20px Kalam","Notes हिंदी"))throw Error("Missing Kalam");
+          return Array.from(document.querySelectorAll('main'),m=>{
+          let size=23;const limit=m.nextElementSibling.offsetTop-12;
           while(m.offsetTop+m.offsetHeight>limit && size>9){size-=.25;m.style.fontSize=size+'px'}
-          if(m.offsetTop+m.offsetHeight>limit)throw Error(m.innerText.slice(0,60));return size
+          if(m.offsetTop+m.offsetHeight>limit)throw Error(m.innerText.slice(0,60));
+          const lines=m.parentNode.querySelector(".rules")
+          const step=parseFloat(getComputedStyle(m).lineHeight);
+          const cards=m.querySelector(".cards");
+          const offset=cards?(cards.offsetHeight+parseFloat(getComputedStyle(cards).marginBottom))%step:0;
+          for(let y=step;y<lines.offsetHeight-step*.1;y+=step){
+            const rule=document.createElement("i")
+            rule.style.height=(step+(cards&&y>cards.offsetTop+cards.offsetHeight&&y-step<=cards.offsetTop+cards.offsetHeight?offset:0))+"px"
+            lines.append(rule)
+          }
+          return size
         })}""")
         path=Path(f'public/notes/{grade}.pdf')
         page.pdf(path=str(path),prefer_css_page_size=True,print_background=True)

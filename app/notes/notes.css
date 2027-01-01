@@ -184,3 +184,24 @@
     padding-left: 9px;
   }
 }
+
+@font-face {
+  font-family: "Kalam Notes";
+  src: url("/handwriting/kalam-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kalam Notes";
+  src: url("/handwriting/kalam-devanagari-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0900-097F;
+}
+.pdfLibrary h1, .pdfMeta h2, .pdfCover b {
+  font-family: "Kalam Notes", Inter, "Noto Sans Devanagari", sans-serif;
+  font-weight: 700;
+}
+.pdfMeta h2 {
+  line-height: 1.4;
+}

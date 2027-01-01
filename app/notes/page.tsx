@@ -33,7 +33,7 @@ export default function Notes() {
   const [query, search] = useState("");
   const book = books.find((b) => b.grade === grade)!;
   const subjects = [...new Set(book.topics.map((x) => x.subject))];
-  const file = "/notes/" + grade + ".pdf";
+  const file = "/notes/" + grade + ".pdf?v=handwritten";
   const title = (g: string) =>
     g.startsWith("kg") ? "KG-" + g.slice(-1) : t("Class ", "कक्षा ") + g;
   const results = book.topics
@@ -51,11 +51,11 @@ export default function Notes() {
       <div className="pdfHead">
         <BookOpen size={20} /> Vigyan Darshan &nbsp; / &nbsp; PDF
       </div>
-      <h1>{t("Revision notes", "रिवीज़न नोट्स")}</h1>
+      <h1>{t("Handwritten revision notes", "हैंडरिटन रिवीज़न नोट्स")}</h1>
       <p>
         {t(
-          "Choose your class. Each PDF includes Hindi and English notes with practice questions and answers.",
-          "अपनी कक्षा चुनें। हर PDF में हिंदी और अंग्रेज़ी में नोट्स, अभ्यास प्रश्न और उत्तर हैं।",
+          "Choose your class. Each PDF uses digital handwriting for Hindi and English notes, questions and answers.",
+          "अपनी कक्षा चुनें। हर PDF में हिंदी और अंग्रेज़ी के नोट्स, अभ्यास प्रश्न और उत्तर डिजिटल हस्तलिपि में हैं।",
         )}
       </p>
       <div
@@ -87,7 +87,7 @@ export default function Notes() {
         </div>
         <div className="pdfMeta">
           <h2>
-            {title(grade)} · {t("Revision PDF", "नोट्स PDF")}
+            {title(grade)} · {t("Handwritten PDF", "हैंडरिटन PDF")}
           </h2>
           <span>
             {subjects.length} {t("subjects", "विषय")} &nbsp;·&nbsp;{" "}

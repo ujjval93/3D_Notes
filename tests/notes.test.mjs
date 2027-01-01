@@ -18,6 +18,7 @@ for (const { grade, topics } of books) {
     ).toString("latin1");
     assert.ok(pdf.startsWith("%PDF-"));
     assert.equal(pdf.match(/\/Type\s*\/Page\b/g)?.length, topics.length);
+    assert.ok(pdf.includes("Kalam-Regular") && pdf.includes("Kalam-Bold"));
     assert.ok(topics.length > 0);
     for (const { subject, title } of topics)
       assert.ok(subject && title.en.trim() && title.hi.trim());
