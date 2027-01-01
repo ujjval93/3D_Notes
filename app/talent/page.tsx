@@ -70,14 +70,14 @@ export default function Talent() {
     load(true);
     fail(false);
     try {
-      const response = await fetch("/books/talent/" + grade + ".json");
-      if (!response.ok) throw Error();
-      const questions: Item[] = await response.json();
-      if (questions.length !== bank[grade].total) throw Error();
-      setItems(makePaper(questions, subject, size));
+      // The selected grade travels with this build, even if public/books is stale.
+      const { default: questions } = await import(`./generated/${grade}.json`);
+      if (!Array.isArray(questions)) throw Error("Invalid question bank");
+      setItems(makePaper(questions as Item[], subject, size));
       finish(false);
       window.scrollTo(0, 0);
-    } catch {
+    } catch (cause) {
+      console.error("Talent Hunt could not start", grade, subject, cause);
       fail(true);
     } finally {
       load(false);
@@ -224,8 +224,8 @@ export default function Talent() {
             {error && (
               <p role="alert">
                 {t(
-                  "Unable to load questions. Please retry.",
-                  "प्रश्न नहीं खुले। फिर कोशिश करें।",
+                  "Could not load the paper. Refresh the page and try again.",
+                  "पेपर लोड नहीं हुआ। पेज रिफ्रेश करके फिर कोशिश करें।",
                 )}
               </p>
             )}

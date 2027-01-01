@@ -28,7 +28,16 @@ for (let grade = 6; grade <= 12; grade++) {
       ).length,
       20,
     );
-    if (catalog.length) assert.equal(pool.length, totals[grade].total);
+    if (catalog.length) {
+      assert.equal(pool.length, totals[grade].total);
+      const bundled = JSON.parse(read(`app/talent/generated/${grade}.json`));
+      assert.deepEqual(bundled, pool);
+      for (const subject of ["Mixed", ...Object.keys(totals[grade].counts)]) {
+        const paper = makePaper(bundled, subject, 20);
+        assert.equal(paper.length, 20);
+        assert.ok(paper.every(q => subject === "Mixed" || q.subject === subject));
+      }
+    }
     for (const lang of ["en", "hi"]) {
       assert.equal(
         new Set(pool.map((q) => text(q.question, lang))).size,
