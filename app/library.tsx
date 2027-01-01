@@ -10,6 +10,7 @@ import { Quiz, Question } from "./quiz";
 import { LabView, MathView, Scene } from "./lab";
 import catalog from "./catalog.json";
 import dynamic from "next/dynamic";
+const ArtPlayer = dynamic(() => import("./learn/art/player"));
 const ScienceReader = dynamic(() => import("./learn/science/reader"));
 type Entry = (typeof catalog)[number];
 type QA = { question: Words; answer: Words };
@@ -278,6 +279,8 @@ function Reader({
     return () => controller.abort();
   }, [e]);
   const rev = data?.revision;
+  const design =
+    e.subject === "Art" && ["ten-art-4", "ten-art-5"].includes(e.id);
   return (
     <div className="narrow">
       <Link
@@ -299,7 +302,9 @@ function Reader({
         {[
           ["Notes", "नोट्स"],
           ["Examples", "उदाहरण"],
-          ...(e.models ? [["3D", "3D"]] : [["Visual", "दृश्य"]]),
+          ...(e.models
+            ? [["3D", "3D"]]
+            : [["Visual", design ? "आलेखन" : "दृश्य"]]),
           ...(e.subject === "English" ? [["Writing", "लेखन"]] : []),
           ...(e.questions ? [["Practice", "अभ्यास"]] : []),
         ].map(([name, hi]) => {
@@ -318,7 +323,7 @@ function Reader({
               scroll={false}
               aria-current={active ? "page" : undefined}
             >
-              {t(name, hi)}
+              {t(name === "Visual" && design ? "Draw along" : name, hi)}
             </Link>
           );
         })}
@@ -335,6 +340,8 @@ function Reader({
         <p>Loading…</p>
       ) : practice ? (
         <Quiz items={data.quiz} title={t(e.title)} id={e.key} />
+      ) : tab === "Visual" && design ? (
+        <ArtPlayer key={e.key} chapter={data} />
       ) : (tab === "Writing" && e.subject === "English") ||
         (tab === "Visual" && !e.models && e.subject !== "Maths") ? (
         <Activity chapter={data} writing={tab === "Writing"} />
@@ -384,6 +391,11 @@ function Reader({
       ) : (
         <>
           <p>{t(data.goal)}</p>
+          {design && (
+            <Link className="button primary" href={url(e) + "&tab=Visual"}>
+              {t("Play drawing", "आलेखन चलाएँ")}
+            </Link>
+          )}
           {rev && (
             <article className="panel">
               <h3>{t("Quick revision", "दोहराएँ")}</h3>
