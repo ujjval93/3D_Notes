@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { practice } from "./practice.mjs";
 const load = (s) =>
-  JSON.parse(readFileSync(new URL("../../dist/" + s, import.meta.url), "utf8"));
+  JSON.parse(readFileSync("dist/" + s, "utf8"));
 const papers = load("data/talent.json");
-const info = readFileSync(new URL("./school.txt", import.meta.url), "utf8")
+const info = readFileSync("scripts/talent/school.txt", "utf8")
   .trim()
   .split(/^# /m)
   .slice(1);

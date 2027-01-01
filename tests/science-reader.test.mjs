@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import ts from "typescript";
+import { catalog as lessons } from "../scripts/catalog.mjs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const js = ts.transpileModule(read("../app/learn/science/guides.ts"), {
@@ -14,7 +15,7 @@ const { guides } = await import(
   "data:text/javascript;base64," + Buffer.from(js).toString("base64")
 );
 const { chapters } = JSON.parse(read("../dist/data/class-10.json"));
-const catalog = JSON.parse(read("../app/catalog.json")).filter(
+const catalog = lessons.filter(
   (e) => e.grade === 10 && e.subject === "Science",
 );
 test("All Class 10 science lessons link to a chapter guide", () => {

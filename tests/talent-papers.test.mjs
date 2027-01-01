@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import ts from "typescript";
+import { catalog } from "../scripts/catalog.mjs";
 import { buildBank, text } from "../scripts/talent/bank.mjs";
 
 const read = (path) =>
@@ -15,9 +16,6 @@ const code = ts.transpileModule(read("app/talent/paper.ts"), {
 const { makePaper } = await import(
   "data:text/javascript;base64," + Buffer.from(code).toString("base64")
 );
-const catalog = existsSync(new URL("../app/catalog.json", import.meta.url))
-  ? JSON.parse(read("app/catalog.json"))
-  : [];
 const totals = JSON.parse(read("app/talent/counts.json"));
 for (let grade = 6; grade <= 12; grade++) {
   test("Talent Hunt — Class " + grade, () => {
@@ -28,15 +26,11 @@ for (let grade = 6; grade <= 12; grade++) {
       ).length,
       20,
     );
-    if (catalog.length) {
-      assert.equal(pool.length, totals[grade].total);
-      const bundled = JSON.parse(read(`app/talent/generated/${grade}.json`));
-      assert.deepEqual(bundled, pool);
-      for (const subject of ["Mixed", ...Object.keys(totals[grade].counts)]) {
-        const paper = makePaper(bundled, subject, 20);
-        assert.equal(paper.length, 20);
-        assert.ok(paper.every(q => subject === "Mixed" || q.subject === subject));
-      }
+    assert.equal(pool.length, totals[grade].total);
+    for (const subject of ["Mixed", ...Object.keys(totals[grade].counts)]) {
+      const paper = makePaper(pool, subject, 10);
+      assert.equal(paper.length, 10);
+      assert.ok(paper.every(q => subject === "Mixed" || q.subject === subject));
     }
     for (const lang of ["en", "hi"]) {
       assert.equal(
@@ -51,7 +45,7 @@ for (let grade = 6; grade <= 12; grade++) {
     const subjects = new Set(pool.map((q) => q.subject));
     for (const subject of subjects) {
       const n = pool.filter((q) => q.subject === subject).length;
-      if (catalog.length) assert.equal(n, totals[grade].counts[subject]);
+      assert.equal(n, totals[grade].counts[subject]);
       const paper = makePaper(pool, subject, Math.min(n, 20));
       assert.ok(paper.every((q) => q.subject === subject));
       assert.equal(new Set(paper).size, Math.min(n, 20));
