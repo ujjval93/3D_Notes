@@ -14,6 +14,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import catalog from "./catalog.json";
+import talent from "./talent/counts.json";
 import { useText } from "./shell";
 import { Quiz } from "./quiz";
 const demo = [
@@ -103,9 +104,9 @@ export default function Home() {
                 t("Science scenes", "विज्ञान दृश्य"),
               ],
               [
-                (
-                  catalog.reduce((n, c) => n + c.questions, 0) + 140
-                ).toLocaleString("en-US"),
+                Object.values(talent)
+                  .reduce((n, c) => n + c.total, 0)
+                  .toLocaleString("en-US"),
                 t("Questions", "प्रश्न"),
               ],
             ].map(([n, s]) => (
@@ -174,8 +175,8 @@ export default function Home() {
           <strong>Talent Hunt</strong>
           <p>
             {t(
-              "140 questions from 19 school papers · Classes 6–12",
-              "19 प्रश्नपत्रों से 140 प्रश्न · कक्षा 6–12",
+              "Subject-wise and mixed papers · Classes 6–12",
+              "विषयवार और मिश्रित पेपर · कक्षा 6–12",
             )}
           </p>
         </div>

@@ -14,7 +14,8 @@ export type Question = {
   question: Words;
   options: { text: Words; reason?: Words }[];
   correct: number;
-  source?: string;
+  source?: Words;
+  tag?: Words;
   why?: Words;
 };
 export type Result = {
@@ -31,12 +32,14 @@ export function Quiz({
   id,
   mini = false,
   exam = false,
+  onFinish,
 }: {
   items: Question[];
   title: string;
   id: string;
   mini?: boolean;
   exam?: boolean;
+  onFinish?: (finished: boolean) => void;
 }) {
   const t = useText();
   const [list, setList] = useState(items),
@@ -45,6 +48,7 @@ export function Quiz({
     [checked, check] = useState(false),
     [finished, finish] = useState(false),
     [review, setReview] = useState(false);
+  const [onlyWrong, filterWrong] = useState(false);
   const [seconds, time] = useState(0),
     [active, run] = useState(!mini),
     [retry, setRetry] = useState(false);
@@ -72,6 +76,8 @@ export function Quiz({
     answer([]);
     check(false);
     finish(false);
+    onFinish?.(false);
+    filterWrong(false);
     setReview(false);
     time(0);
     setRetry(mistakes);
@@ -85,6 +91,7 @@ export function Quiz({
       }
     }
     finish(true);
+    onFinish?.(true);
     const history = read<Result[]>("vd-attempts", []);
     save(
       "vd-attempts",
@@ -117,7 +124,16 @@ export function Quiz({
     setIndex(index + 1);
     check(false);
   }
-  if (finished)
+  if (finished) {
+    const summary = new Map<string, { score: number; total: number }>();
+    list.forEach((q, i) => {
+      if (!q.tag) return;
+      const label = t(q.tag);
+      const row = summary.get(label) ?? { score: 0, total: 0 };
+      row.total++;
+      if (correct(q, i)) row.score++;
+      summary.set(label, row);
+    });
     return (
       <section className="panel quiz results">
         <div className="eyebrow">
@@ -130,8 +146,23 @@ export function Quiz({
         <p>
           {title} · {seconds}s
         </p>
+        {summary.size > 1 && (
+          <div className="breakdown">
+            {[...summary].map(([label, row]) => (
+              <span key={label}>
+                {label} ·{" "}
+                <b>
+                  {row.score}/{row.total}
+                </b>
+              </span>
+            ))}
+          </div>
+        )}
         <div className="row">
-          <button className="primary" onClick={() => reset(items)}>
+          <button
+            className={exam ? "" : "primary"}
+            onClick={() => reset(items)}
+          >
             <RotateCcw size={16} />
             {t("Try again", "फिर से")}
           </button>
@@ -140,25 +171,70 @@ export function Quiz({
               {t("Retry mistakes", "गलत प्रश्न दोहराएँ")} ({wrong.length})
             </button>
           )}
-          <button onClick={() => setReview(!review)}>
+          <button
+            className={exam ? "primary" : ""}
+            aria-expanded={review}
+            onClick={() => setReview(!review)}
+          >
             {review ? t("Close", "बंद करें") : t("Review answers", "उत्तर देखें")}
           </button>
         </div>
+        {review && exam && wrong.length > 0 && (
+          <div className="row" style={{ marginTop: 16 }}>
+            <button
+              className={!onlyWrong ? "selected" : ""}
+              aria-pressed={!onlyWrong}
+              onClick={() => filterWrong(false)}
+            >
+              {t("All answers", "सभी उत्तर")} ({total})
+            </button>
+            <button
+              className={onlyWrong ? "selected" : ""}
+              aria-pressed={onlyWrong}
+              onClick={() => filterWrong(true)}
+            >
+              {t("Incorrect", "गलत उत्तर")} ({wrong.length})
+            </button>
+          </div>
+        )}
         {review &&
-          list.map((q, i) => (
-            <article key={i}>
-              <strong>
-                {i + 1}. {t(q.question)}
-              </strong>
-              {!correct(q, i) && (
-                <p className="red">✗ {t(q.options[answers[i]].text)}</p>
-              )}
-              <p className="green">✓ {t(q.options[q.correct].text)}</p>
-              {t(q.why || q.options[q.correct].reason)}
-            </article>
-          ))}
+          list.map((q, i) => {
+            if (onlyWrong && correct(q, i)) return null;
+            const why = t(q.why || q.options[q.correct].reason);
+            return (
+              <article key={i}>
+                {exam && (
+                  <small>
+                    {[t(q.tag), t(q.source)].filter(Boolean).join(" · ")}
+                  </small>
+                )}
+                <h3>
+                  {i + 1}. {t(q.question)}
+                </h3>
+                {!correct(q, i) && (
+                  <p className="red">
+                    ✗ {t("Your answer", "आपका उत्तर")} ·{" "}
+                    {t(q.options[answers[i]].text)}
+                  </p>
+                )}
+                <p className="green">
+                  ✓{" "}
+                  {correct(q, i)
+                    ? t("You got it right", "आपका उत्तर सही है")
+                    : t("Correct answer", "सही उत्तर")}{" "}
+                  · {t(q.options[q.correct].text)}
+                </p>
+                {why && (
+                  <div className="reviewReason">
+                    <b>{t("Explanation", "समझें क्यों")}</b> {why}
+                  </div>
+                )}
+              </article>
+            );
+          })}
       </section>
     );
+  }
   return (
     <section className={"panel quiz " + (mini ? "mini" : "")}>
       <div className="between">
@@ -210,7 +286,11 @@ export function Quiz({
           ))}
         </div>
       )}
-      {current.source && <small>{current.source}</small>}
+      {(current.tag || current.source) && (
+        <small>
+          {[t(current.tag), t(current.source)].filter(Boolean).join(" · ")}
+        </small>
+      )}
       <h3 aria-live="polite">{t(current.question)}</h3>
       <div className="choices">
         {current.options.map((o, i) => {

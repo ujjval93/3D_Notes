@@ -107,3 +107,21 @@ console.log(
   catalog.reduce((n, c) => n + c.questions, 0),
   "questions",
 );
+
+const { buildBank } = await import("./talent/bank.mjs");
+const talent = {};
+fs.mkdirSync("public/books/talent", { recursive: true });
+for (let grade = 6; grade <= 12; grade++) {
+  const bank = buildBank(grade, catalog);
+  const counts = {};
+  for (const { subject } of bank) counts[subject] = (counts[subject] ?? 0) + 1;
+  talent[grade] = { counts, total: bank.length };
+  fs.writeFileSync(
+    "public/books/talent/" + grade + ".json",
+    JSON.stringify(bank),
+  );
+}
+fs.writeFileSync(
+  "app/talent/counts.json",
+  JSON.stringify(talent, null, 2) + "\n",
+);
