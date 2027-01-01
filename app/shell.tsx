@@ -11,6 +11,7 @@ import {
   Trophy,
   Files,
   BookOpen,
+  NotebookText,
   Zap,
   House,
   Clock3,
@@ -107,6 +108,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const nav = [
     ["/", "Home", "होम", House],
     ["/learn", "Learn", "पढ़ें", BookOpen],
+    ["/notes", "Notes", "नोट्स", NotebookText],
     ["/learn?lab=1", "3D Lab", "3D लैब", Box],
     ["/practice", "Practice", "अभ्यास", Zap],
     ["/papers", "Papers", "पेपर", Files],

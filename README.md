@@ -16,6 +16,7 @@ Open http://localhost:3000. Use the root folder containing `package.json` and `a
 - `/` has a five-question warm-up, subject shortcuts and a link to the first 3D scene.
 - `/learn` filters 224 lessons by class, subject and English or Hindi keywords. Select a lesson for notes, examples and interactive Science or Maths scenes.
 - `/practice` provides chapter MCQs with immediate feedback and a retry round for missed answers.
+- `/notes` serves 14 self-hosted Hindi and English revision PDFs. Each page covers one topic. KG uses the early lessons, Classes 1–8 contain selected introductory topics and Classes 9–12 use the existing chapter library. The class picker and two Class 10 question themes draw on the [UP Board Online index](https://www.upboardonline.com/answer/). The sheets are independently written study aids.
 - `/papers` lists selected UP Board exam sets for 2022–2026, with links to external scans, a local completion checklist, original bilingual revision quizzes and separate Vedantu and ALLEN study links. The PDF files require internet access.
 - `/talent` offers randomized 10- or 20-question rounds for Classes 6–12. Scores appear at the end. The source questions retain their original language. The practice key is unofficial.
 - `/progress` keeps the last 100 completed rounds in this browser. Clearing site data removes these results.
@@ -162,3 +163,7 @@ Class 12 Mathematics is available in the same site at `math/index.html#class-12/
 Class 12 Biology is available in the same science reader: `science.html?subject=biology#class-12/biology12-01`. It adds 13 chapters, 39 interactive diagrams, 65 worked examples and 130 fully explained MCQs. Authoring files are in `biology12-source/`; run `node scripts/build-biology12.mjs` and then `node scripts/build-offline.mjs`, or the complete `npm run build`. See `docs/biology12-release.md` for curriculum and model scope.
 
 LKG and UKG are integrated at `early/index.html`: 40 play-based lessons across 5 subjects per class, with picture cards, counting, arithmetic, quizzes, tracing and drawing. Source: `early-source/`; builder: `scripts/build-early.mjs`. See [release details](docs/early-years-release.md).
+
+## Maintaining the PDF library
+
+The PDF files in `public/notes` and page index in `app/notes/index.json` ship with the site. No PDF tools are required to run Next.js. To regenerate after editing `scripts/primary-notes.txt` or the chapter data, run `npm run prepare:books`, install Python Playwright and its Chromium browser, then run `python scripts/revision-pdfs.py` from the root. Each pipe-separated line contains a grade, subject, then Hindi and English pairs for the title, key idea, example, question and answer. Run `node --test tests/notes.test.mjs` and visually inspect the new PDFs before publishing.

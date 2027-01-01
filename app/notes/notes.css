@@ -1,0 +1,186 @@
+.pdfLibrary {
+  padding: 44px 0;
+  max-width: 1080px;
+  margin: auto;
+}
+.pdfHead {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.pdfLibrary h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.3;
+  margin: 10px 0;
+}
+.pdfLibrary p,
+.pdfLibrary small,
+.pdfMeta span {
+  color: var(--muted);
+  margin: 0;
+}
+.classGrid,
+.pdfTopics {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 24px 0;
+}
+.classGrid button {
+  padding: 13px 5px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.classGrid small {
+  font-weight: 500;
+  font-size: 0.78rem;
+}
+.classGrid button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--warm);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.pdfBook,
+.pdfActions,
+.pdfFilters,
+.pdfTopics a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pdfBook {
+  background: linear-gradient(110deg, var(--warm), transparent), var(--paper);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.pdfCover {
+  width: 64px;
+  height: 82px;
+  padding: 9px 7px 7px 13px;
+  border-radius: 4px 10px 10px 4px;
+  background: #b63823;
+  color: white;
+  box-shadow:
+    inset 5px 0 #0002,
+    3px 3px #cf9178;
+  display: grid;
+  align-content: space-between;
+  transform: rotate(-5deg);
+}
+.pdfMeta {
+  flex: 1;
+}
+.pdfMeta h2 {
+  font-size: 1.3rem;
+  margin: 0 0 4px;
+}
+.pdfMeta span {
+  font-size: 0.87rem;
+}
+.pdfFilters {
+  margin: 30px 0 14px;
+  flex-wrap: wrap;
+}
+.pdfFilters h3 {
+  margin: 0 auto 0 0;
+}
+.pdfFilters label {
+  position: relative;
+  min-width: 0;
+}
+.pdfFilters svg {
+  position: absolute;
+  top: 14px;
+  left: 13px;
+  color: var(--muted);
+}
+.pdfFilters input[type="search"] {
+  padding-left: 39px;
+  width: 100%;
+}
+.pdfTopics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 14px;
+}
+.pdfTopics a {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  padding: 14px 16px;
+}
+.pdfTopics a:hover {
+  border-color: var(--accent);
+}
+.pdfTopics strong {
+  display: block;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.pdfTopics span {
+  color: var(--accent);
+  font-weight: 650;
+  white-space: nowrap;
+  min-width: 42px;
+  font-size: 0.84rem;
+}
+.pdfTopics svg {
+  margin-left: auto;
+  flex: none;
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .classGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .classGrid button {
+    font-size: 0.85rem;
+    padding: 9px 2px;
+  }
+  .pdfLibrary {
+    padding: 24px 0;
+  }
+  .pdfBook {
+    padding: 16px;
+    gap: 14px;
+  }
+  .pdfActions,
+  .pdfFilters h3 {
+    width: 100%;
+  }
+  .pdfActions a {
+    justify-content: center;
+    flex: 1;
+    padding: 10px 5px;
+    font-size: 0.85rem;
+  }
+  .pdfFilters label {
+    flex: 1;
+  }
+  .pdfFilters select {
+    max-width: 46%;
+    padding: 10px;
+  }
+  .pdfTopics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pdfMeta h2 {
+    font-size: 1.07rem;
+  }
+  .pdfCover {
+    width: 55px;
+    height: 70px;
+    font-size: 0.8rem;
+    padding-left: 9px;
+  }
+}
