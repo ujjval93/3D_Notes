@@ -1,30 +1,42 @@
 # Vigyan Darshan / विज्ञान दर्शन
 
-This update edits the existing buildless bilingual study site. It retains the custom Canvas engine, the 44 scene modules, all 12 Science chapters and the `vigyan-darshan-v3` localStorage key. No runtime dependencies, Three.js or CDN assets are used.
+## Run the Next.js app
 
-Existing site: https://ujjval-science-nine-lab.speedycarp20.chatgpt.site . The included `.openai/hosting.json` retains this project identity for future updates.
-
-## Run
-
-Serve `dist/` using a static HTTP server. For example, on your own computer:
+Open the repository root in VS Code and use Node.js 22 or 24 with npm.
 
 ```sh
-python3 -m http.server 8080 --directory dist
+npm ci
+npm run dev
 ```
 
-Open `http://localhost:8080`. ES modules and JSON need HTTP rather than `file://`. Service-worker offline use needs HTTPS or localhost; wait for the footer to confirm the offline book is ready before disconnecting.
+Open http://localhost:3000. Use the root folder containing `package.json` and `app/`. Live Server serves the original books only.
 
-## Build and check
+## Routes
 
-Node.js 20+ is sufficient; no installation is needed.
+- `/` has a five-question warm-up, subject shortcuts and a link to the first 3D scene.
+- `/learn` filters 224 lessons by class, subject and English or Hindi keywords. Select a lesson for notes, examples and interactive Science or Maths scenes.
+- `/practice` provides chapter MCQs with immediate feedback and a retry round for missed answers.
+- `/notes` serves 14 self-hosted Hindi and English revision PDFs. Each page covers one topic. KG uses the early lessons, Classes 1–8 contain selected introductory topics and Classes 9–12 use the existing chapter library. The class picker and two Class 10 question themes draw on the [UP Board Online index](https://www.upboardonline.com/answer/). The sheets are independently written study aids.
+- `/papers` lists selected UP Board exam sets for 2022–2026, with links to external scans, a local completion checklist, original bilingual revision quizzes and separate Vedantu and ALLEN study links. The PDF files require internet access.
+- `/talent` offers randomized subject and balanced mixed papers for Classes 6–12. Choose 5, 10, 20, 30 or 50 questions where available. Review explanations and retry mistakes. Questions use their available languages. The practice key is unofficial. Run `npm run prepare:books` after editing scripts/talent to update the displayed counts. Talent Hunt builds its questions from the repository data during page rendering.
+- `/progress` keeps the last 100 completed rounds in this browser. Clearing site data removes these results.
+- Old chapter bookmarks such as `/books/science.html#matter` open the corresponding Next.js lesson. The standalone offline edition remains in `dist/`. Early years activities still use their dedicated reader.
+
+## Production and content
 
 ```sh
 npm run build
+npm start
 npm test
-grep -P '[०-९]' dist/data/chapters.json
 ```
 
-For the last command, exit code 1 with no output means no Devanagari numerals were found. Run `node scripts/build-offline.mjs` after any public-file change. It regenerates the class catalogue and service-worker cache version.
+For Vercel, select the repository root, Next.js preset, and default output directory. Remove any dashboard override pointing at `dist`.
+
+`npm run dev` and `npm run build` run `scripts/prepare-books.mjs` first. It generates the lesson index and copies the checked-in book assets from `dist/` to `public/books/`. Both generated paths are ignored by Git. After editing chapter source files, run `npm run content` and restart the dev server. Regenerate `dist/sw.js` with `node scripts/build-offline.mjs` after editing the original book assets directly.
+
+## Original book development notes
+
+The remaining documentation describes earlier book formats and the standalone engines in `dist/`.
 
 ## Class data
 
@@ -151,3 +163,7 @@ Class 12 Mathematics is available in the same site at `math/index.html#class-12/
 Class 12 Biology is available in the same science reader: `science.html?subject=biology#class-12/biology12-01`. It adds 13 chapters, 39 interactive diagrams, 65 worked examples and 130 fully explained MCQs. Authoring files are in `biology12-source/`; run `node scripts/build-biology12.mjs` and then `node scripts/build-offline.mjs`, or the complete `npm run build`. See `docs/biology12-release.md` for curriculum and model scope.
 
 LKG and UKG are integrated at `early/index.html`: 40 play-based lessons across 5 subjects per class, with picture cards, counting, arithmetic, quizzes, tracing and drawing. Source: `early-source/`; builder: `scripts/build-early.mjs`. See [release details](docs/early-years-release.md).
+
+## Maintaining the PDF library
+
+The PDF files in `public/notes` and page index in `app/notes/index.json` ship with the site. No PDF tools are required to run Next.js. To regenerate after editing `scripts/primary-notes.txt` or the chapter data, run `npm run prepare:books`, install Python Playwright and its Chromium browser, then run `python scripts/revision-pdfs.py` from the root. Each pipe-separated line contains a grade, subject, then Hindi and English pairs for the title, key idea, example, question and answer. Run `node --test tests/notes.test.mjs` and visually inspect the new PDFs before publishing.

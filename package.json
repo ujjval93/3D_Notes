@@ -4,7 +4,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-data.mjs && node scripts/build-scenes.mjs && node scripts/build-maths.mjs && node scripts/build-expansion.mjs && node scripts/build-science10.mjs && node scripts/build-maths10.mjs && node scripts/build-learn10.mjs && node scripts/build-physics11.mjs && node scripts/build-chemistry11.mjs && node scripts/build-biology-math11.mjs && node scripts/build-science12.mjs && node scripts/build-maths12.mjs && node scripts/build-biology12.mjs && node scripts/build-early.mjs && node scripts/build-offline.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "build": "npm run prepare:books && next build --webpack",
+    "test": "node --test tests/*.test.mjs",
+    "content": "node scripts/build-data.mjs && node scripts/build-scenes.mjs && node scripts/build-maths.mjs && node scripts/build-expansion.mjs && node scripts/build-science10.mjs && node scripts/build-maths10.mjs && node scripts/build-learn10.mjs && node scripts/build-physics11.mjs && node scripts/build-chemistry11.mjs && node scripts/build-biology-math11.mjs && node scripts/build-science12.mjs && node scripts/build-maths12.mjs && node scripts/build-biology12.mjs && node scripts/build-early.mjs && node scripts/build-offline.mjs",
+    "prepare:books": "node scripts/prepare-books.mjs",
+    "dev": "npm run prepare:books && next dev --webpack",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "lucide-react": "^1.98.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3"
   }
 }
